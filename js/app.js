@@ -52,6 +52,10 @@ const save = () => localStorage.setItem(SIM ? STORE + '.sim' : STORE, JSON.strin
 if (settings.windows && settings.windows.perfect === 40 && settings.windows.good === 80 && settings.windows.ok === 150) {
   settings.windows = { ...DEFAULT_WINDOWS }; save();
 }
+// Devices still on the first default sensitivity (50) move to the new, less sensitive one; custom values stay.
+if (settings.sensitivity === 50 && !settings.sensMigrated) {
+  settings.sensitivity = DEFAULT_DETECTOR.sensitivity; settings.sensMigrated = true; save();
+}
 
 const COLOURS = { blue: '#1f7ae0', red: '#e0352b', green: '#2fa84f', orange: '#f28a00' };
 const GRADE_COLOURS = { perfect: '#2fa84f', good: '#1f7ae0', ok: '#f28a00', miss: '#e0352b', extra: '#7a7f8c' };
