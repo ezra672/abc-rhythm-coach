@@ -584,6 +584,8 @@ $('btn-dl-json').onclick = () => {
 
 // ---------- start ----------
 if (SIM) $('sim-banner').hidden = false;
+// The tuning downloads are for the teacher only: shown with ?tuning=1 (the Kajabi test page) or in test mode.
+$('tuning').hidden = !(SIM || params.has('tuning'));
 show('home');
 // A lesson with a single song opens it straight away.
 if (ALLOWED || LESSON != null) {
