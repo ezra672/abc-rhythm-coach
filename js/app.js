@@ -1,5 +1,6 @@
 import { AudioEngine } from './audio-engine.js';
 import { DEFAULT_DETECTOR, sensitivityToThreshold } from './onset-detector.js';
+import { celebrate } from './celebrate.js';
 import { DEFAULT_WINDOWS, buildNotes, minNoteGap, scoreRun, LiveJudge, stars, feelText } from './scoring.js';
 
 const $ = id => document.getElementById(id);
@@ -510,6 +511,7 @@ function showResultsFor(r) {
   show('results');
   const st = stars(o.percent);
   $('res-stars').innerHTML = [0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}">★</span>`).join('');
+  celebrate(engine.ctx, o.percent, st);
   $('res-pct').textContent = Math.round(o.percent) + '%';
   const multiLevel = levelsOf(cur.meta).length > 1;
   $('res-title').textContent = [cur.meta.title, multiLevel ? `Level ${r.level}` : null,
