@@ -11,7 +11,12 @@
       "C": "media/l1-having-fun-c.mp4",
       "D": "media/l1-having-fun-d.mp4"
     },
-    "files": {},
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQStSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBPQzR3T0Rjek5qTmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c62586923d50a9abcd5e0ce80dfcd7daef847220",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQmVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBNQzQ1TnpReE56ZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--cb77f3b055484532e8208c522021ef9aec5d711b",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQnVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3pOQzR5TVRBeE9UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--39c6cc14302733916febb74aba8c7f3b4e3a3399",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09SZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3lOaTR5TVRJM05USmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5ba591ccf57cfb09c058546d3bfd4bc417f1d85c"
+    },
     "available": true
   }
 ]
