@@ -1,0 +1,251 @@
+{
+ "song": "Little Grass",
+ "lesson": 1,
+ "source_video": "A - Drums Only.mov",
+ "bpm": 95.02,
+ "beat_s": 0.6314,
+ "eighth_note_s": 0.3157,
+ "click_cues": [
+  0.1206,
+  1.3861,
+  2.6516,
+  3.2785,
+  3.9171,
+  4.544
+ ],
+ "time_reference": "seconds from the start of the video; t = audio onset of the drum hit",
+ "sections": [
+  {
+   "section": 1,
+   "first_hit": 5.192,
+   "last_hit": 24.771,
+   "hits": 32
+  }
+ ],
+ "hits": [
+  {
+   "t": 5.192,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 5.8236,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 6.4552,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 7.0868,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 7.7183,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 8.3499,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 8.9815,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 9.6131,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 10.2446,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 10.8762,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 11.5078,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 12.1394,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 12.771,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 13.4025,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 14.0341,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 14.6657,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 15.2973,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 15.9289,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 16.5604,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 17.192,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 17.8236,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 18.4552,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 19.0867,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 19.7183,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 20.3499,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 20.9815,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 21.613,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 22.2446,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 22.8762,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 23.5078,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 24.1394,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 24.771,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  }
+ ]
+}

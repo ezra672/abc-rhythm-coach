@@ -18,5 +18,25 @@
       "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09SZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3lOaTR5TVRJM05USmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5ba591ccf57cfb09c058546d3bfd4bc417f1d85c"
     },
     "available": true
+  },
+  {
+    "id": "l1-little-grass",
+    "title": "Little Grass",
+    "lesson": 1,
+    "subtitle": "Lesson 1",
+    "timing": "songs/l1-little-grass.json",
+    "levels": {
+      "A": "media/l1-little-grass-a.mp4",
+      "B": "media/l1-little-grass-b.mp4",
+      "C": "media/l1-little-grass-c.mp4",
+      "D": "media/l1-little-grass-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY1c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3dNeTQwTVRRNE16WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--7b6c3f7e47638d022656d656942755401f636145",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY0c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3hNUzQ0TmpBM016RmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--6a1afd0830653f4bd50089068e8a8911509eeaae",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEYzI5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzBNeTQ1TmpJek9UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--e34b8b191f299e7378b455eec6d47dfa78f0a1f9",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY205ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzFNeTQ1T1RVNU1qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--216fda335726a1ecb38400fae3781b4df066e4a2"
+    },
+    "available": true
   }
 ]
