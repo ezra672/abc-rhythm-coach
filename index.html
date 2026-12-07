@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Drum Rhythm Coach</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="sim-banner" class="banner" hidden>Test mode: the app is listening to the song itself instead of the microphone (a "perfect player").</div>
+
+<header class="topbar">
+  <button class="brand" data-go="home" aria-label="Home">
+    <span class="dots"><i class="c-blue"></i><i class="c-red"></i><i class="c-green"></i><i class="c-orange"></i></span>
+    ABC Drum <b>Rhythm Coach</b>
+  </button>
+  <button id="setup-chip" class="chip" data-go="setup">Set up microphone</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <h1 id="home-title">Pick a song</h1>
+    <p class="lead">Play along on your drum or practice pad. The app listens and scores your timing.</p>
+    <div id="song-list" class="song-list"></div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="screen" hidden>
+    <h1>Set up</h1>
+    <p class="lead">Three quick steps. You only need to do this once on each device (redo it if you change microphone or headphones).</p>
+
+    <div class="card step" id="step-mic">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h2>Microphone</h2>
+        <p>Allow the microphone, then hit your drum a few times. The circle should flash <b>once for every hit</b>.</p>
+        <button id="btn-mic" class="btn primary">Allow microphone</button>
+        <div id="mic-controls" hidden>
+          <label class="field">Input
+            <select id="mic-select"></select>
+          </label>
+          <div class="meter-row">
+            <div class="meter"><div id="meter-fill"></div><div id="meter-thresh"></div></div>
+            <div id="hit-flash" class="hit-flash">0</div>
+          </div>
+          <label class="field">Sensitivity <span id="sens-val"></span>
+            <input id="sens" type="range" min="0" max="100" step="1">
+          </label>
+          <p class="hint">Missing soft hits? Turn sensitivity up. One hit flashing twice, or flashes when you're not playing? Turn it down.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card step" id="step-phones">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h2>Headphones check</h2>
+        <p>Put your headphones on and <b>stay still</b>. The app plays a few clicks and checks the microphone can't hear them.
+          (With speakers, the microphone would hear the song's drums and score them as yours.)</p>
+        <button id="btn-phones" class="btn">Run check</button>
+        <p id="phones-result" class="result"></p>
+      </div>
+    </div>
+
+    <div class="card step" id="step-cal">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h2>Timing check</h2>
+        <p>You'll hear 4 count-in clicks (higher), then <b>play along with the next 12 clicks</b>. This measures the delay of your device so your score is fair.</p>
+        <div id="cal-beats" class="cal-beats"></div>
+        <button id="btn-cal" class="btn">Start timing check</button>
+        <p id="cal-result" class="result"></p>
+      </div>
+    </div>
+
+    <details class="card advanced">
+      <summary>Advanced settings</summary>
+      <label class="field">Device delay (ms) <input id="latency" type="number" step="1"></label>
+      <div class="field-row">
+        <label class="field">Perfect within &plusmn; ms <input id="w-perfect" type="number" step="5"></label>
+        <label class="field">Good within &plusmn; ms <input id="w-good" type="number" step="5"></label>
+        <label class="field">OK within &plusmn; ms <input id="w-ok" type="number" step="5"></label>
+      </div>
+      <button id="btn-reset" class="btn small">Reset to defaults</button>
+    </details>
+
+    <button class="btn primary big" data-go="home">Done</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="screen" hidden>
+    <div class="play-head">
+      <button class="btn small" data-go="home">&larr; Songs</button>
+      <h1 id="play-title"></h1>
+      <div class="play-opts">
+        <select id="part-select"></select>
+        <label id="loop-label" class="check"><input id="loop" type="checkbox"> Loop</label>
+        <button id="btn-start" class="btn primary">Start</button>
+      </div>
+    </div>
+
+    <div id="level-picker" class="level-picker" hidden></div>
+    <p id="level-desc" class="level-desc"></p>
+
+    <div class="stage">
+      <div class="video-wrap">
+        <video id="video" playsinline muted preload="auto"></video>
+        <div id="countdown" class="countdown" hidden></div>
+        <div id="loading" class="loading" hidden>Loading song...</div>
+      </div>
+      <aside class="hud">
+        <div class="hud-score"><span id="hud-pct">--</span><small>accuracy</small></div>
+        <div id="hud-grade" class="hud-grade"></div>
+        <div class="hud-row"><span>Streak</span><b id="hud-streak">0</b></div>
+        <div class="hud-row"><span>Best streak</span><b id="hud-best">0</b></div>
+        <div class="hud-row"><span>Section</span><b id="hud-section">-</b></div>
+        <div id="pass-list" class="pass-list"></div>
+        <div class="no-cues-note"><b>No help on this level.</b> Listen and keep the beat - your score appears at the end.</div>
+      </aside>
+    </div>
+    <canvas id="lane" class="lane" height="120"></canvas>
+    <p class="hint center lane-hint">Coloured dots are the hits in the song. Play when a dot reaches the line. Your hits show as black marks.</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen" hidden>
+    <div class="card results-card">
+      <div id="res-stars" class="stars"></div>
+      <div id="res-pct" class="res-pct"></div>
+      <div id="res-title" class="res-title"></div>
+      <div id="res-counts" class="counts"></div>
+      <p id="res-feel" class="feel"></p>
+      <h2>Timing of every hit</h2>
+      <canvas id="res-chart" class="res-chart" height="220"></canvas>
+      <p class="hint">Dots above the middle line were late, below were early. The shaded bands are the Perfect and Good zones.</p>
+      <div id="res-by-section">
+        <h2>By section</h2>
+        <table id="res-sections" class="sections"></table>
+      </div>
+      <div class="res-actions">
+        <button id="btn-again" class="btn primary">Play again</button>
+        <button class="btn" data-go="home">Back to songs</button>
+      </div>
+      <details class="debug">
+        <summary>For tuning (send these to Claude)</summary>
+        <button id="btn-dl-wav" class="btn small">Download microphone recording</button>
+        <button id="btn-dl-json" class="btn small">Download session data</button>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

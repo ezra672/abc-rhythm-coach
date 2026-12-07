@@ -1,0 +1,17 @@
+[
+  {
+    "id": "l1-having-fun",
+    "title": "Having Fun",
+    "lesson": 1,
+    "subtitle": "Lesson 1",
+    "timing": "songs/l1-having-fun.json",
+    "levels": {
+      "A": "media/l1-having-fun-a.mp4",
+      "B": "media/l1-having-fun-b.mp4",
+      "C": "media/l1-having-fun-c.mp4",
+      "D": "media/l1-having-fun-d.mp4"
+    },
+    "files": {},
+    "available": true
+  }
+]
