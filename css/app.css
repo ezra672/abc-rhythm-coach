@@ -116,6 +116,7 @@ video { width: 100%; height: 100%; display: block; }
 .count.perfect { background: var(--perfect); } .count.good { background: var(--good); }
 .count.ok { background: var(--ok); } .count.miss { background: var(--miss); } .count.extra { background: #7a7f8c; }
 .feel { font-size: 26px; font-weight: 800; margin: 18px 0 24px; }
+.tip { font-size: 17px; margin: -14px 0 24px; color: #555; }
 .res-chart { width: 100%; height: 220px; display: block; }
 .sections { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
 .sections th, .sections td { padding: 8px; border-bottom: 1px solid var(--line); }

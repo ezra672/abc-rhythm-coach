@@ -96,6 +96,16 @@ export function cheerText(percent) {
   return p >= 100 ? 'ROCKSTAR!' : p >= 90 ? 'Pro Drummer!!!' : p >= 80 ? 'Amazing!' : p >= 70 ? 'Doing Great!' : 'Keep it up!';
 }
 
+// A tip, only when the student clearly leans early or late on average (null otherwise).
+// Needs a few played hits so one stray hit doesn't decide it.
+export function timingTip(meanMs, playedHits) {
+  if (playedHits < 4 || Math.abs(meanMs) < 30) return null;
+  const lot = Math.abs(meanMs) >= 70;
+  return meanMs < 0
+    ? `Tip: you're rushing${lot ? '' : ' a little'} (playing early). Try to wait for the beat.`
+    : `Tip: you're dragging${lot ? '' : ' a little'} (playing late). Try to play right on the beat.`;
+}
+
 // Live judging during play (for the on-screen feedback only; scoreRun gives the final score).
 export class LiveJudge {
   constructor(song, notes, windows = DEFAULT_WINDOWS, sectionIds = null) {

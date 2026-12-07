@@ -1,7 +1,7 @@
 import { AudioEngine } from './audio-engine.js';
 import { DEFAULT_DETECTOR, sensitivityToThreshold } from './onset-detector.js';
 import { celebrate } from './celebrate.js';
-import { DEFAULT_WINDOWS, buildNotes, minNoteGap, scoreRun, LiveJudge, stars, cheerText } from './scoring.js';
+import { DEFAULT_WINDOWS, buildNotes, minNoteGap, scoreRun, LiveJudge, stars, cheerText, timingTip } from './scoring.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -522,6 +522,9 @@ function showResultsFor(r) {
   $('res-counts').innerHTML = [['perfect', 'Perfect', c.perfect], ['good', 'Good', c.good], ['ok', 'Early / late', c.ok], ['miss', 'Missed', c.miss], ['extra', 'Extra hits', o.extras]]
     .map(([k, l, v]) => `<div class="count ${k}">${v}<small>${l}</small></div>`).join('');
   $('res-feel').textContent = cheerText(o.percent);
+  const tip = Math.round(o.percent) < 100 ? timingTip(o.meanOffsetMs, o.notes - o.counts.miss) : null; // no tip for a ROCKSTAR
+  $('res-tip').textContent = tip || '';
+  $('res-tip').hidden = !tip;
   $('res-sections').innerHTML = `<tr><th>Section</th><th>Score</th><th>Perfect</th><th>Missed</th><th>Average</th></tr>` +
     res.sections.map(s => `<tr><td>${s.section}</td><td><b>${Math.round(s.percent)}%</b></td><td>${s.counts.perfect}/${s.notes}</td><td>${s.counts.miss}</td>
       <td>${Math.abs(s.meanOffsetMs) < 10 ? 'on time' : Math.round(Math.abs(s.meanOffsetMs)) + ' ms ' + (s.meanOffsetMs < 0 ? 'early' : 'late')}</td></tr>`).join('');
