@@ -116,6 +116,7 @@ export class AudioEngine {
     return this.decodeMedia(await res.arrayBuffer());
   }
   async decodeMedia(bytes) {
+    bytes = unzipFirst(bytes);
     const videoUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
     const buffer = await this.ctx.decodeAudioData(bytes.slice(0));
     return { buffer, videoUrl };
@@ -169,4 +170,17 @@ export class AudioEngine {
     }
     return { blob: new Blob([buf], { type: 'audio/wav' }), startTime: chunks[0].startTime };
   }
+}
+
+// Kajabi only accepts some file types in its Media Library, so song videos may be uploaded
+// inside an uncompressed ZIP (made with `zip -0`). Returns the first file's bytes, or the input
+// unchanged if it is not a ZIP.
+function unzipFirst(buf) {
+  const v = new DataView(buf);
+  if (buf.byteLength < 30 || v.getUint32(0, true) !== 0x04034b50) return buf;
+  if (v.getUint16(8, true) !== 0) throw new Error('Song ZIP must be uncompressed (zip -0)');
+  let size = v.getUint32(18, true);
+  const start = 30 + v.getUint16(26, true) + v.getUint16(28, true);
+  if (!size) size = buf.byteLength - start; // size kept in a trailing descriptor: take the rest
+  return buf.slice(start, start + size);
 }
