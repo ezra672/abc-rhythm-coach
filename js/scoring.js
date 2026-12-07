@@ -90,15 +90,10 @@ export function stars(percent) {
   return percent >= 95 ? 3 : percent >= 85 ? 2 : percent >= 70 ? 1 : 0;
 }
 
-// Plain-language feel feedback from the average offset.
-export function feelText(meanMs, sdMs) {
-  const m = Math.round(Math.abs(meanMs));
-  let feel = m < 10 ? 'Right in the pocket - no rushing or dragging.'
-    : meanMs < 0 ? `You tend to rush (play early) by about ${m} ms.`
-    : `You tend to drag (play late) by about ${m} ms.`;
-  const s = Math.round(sdMs);
-  const cons = s <= 20 ? 'Very steady.' : s <= 40 ? 'Fairly steady.' : 'Your timing varies quite a bit - aim for even hits.';
-  return `${feel} ${cons}`;
+// Encouragement for the result, from the score as shown (rounded to a whole percent).
+export function cheerText(percent) {
+  const p = Math.round(percent);
+  return p >= 100 ? 'ROCKSTAR!' : p >= 90 ? 'Pro Drummer!!!' : p >= 80 ? 'Amazing!' : p >= 70 ? 'Doing Great!' : 'Keep it up!';
 }
 
 // Live judging during play (for the on-screen feedback only; scoreRun gives the final score).
