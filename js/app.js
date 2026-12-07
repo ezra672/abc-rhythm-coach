@@ -47,6 +47,10 @@ const STORE = 'abcdrum.rhythm.v1';
 const defaults = () => ({ sensitivity: DEFAULT_DETECTOR.sensitivity, latencyMs: null, deviceId: null, phonesOk: null, windows: { ...DEFAULT_WINDOWS }, best: {} });
 let settings = { ...defaults(), ...JSON.parse(localStorage.getItem(SIM ? STORE + '.sim' : STORE) || '{}') };
 const save = () => localStorage.setItem(SIM ? STORE + '.sim' : STORE, JSON.stringify(settings));
+// Devices that saved the first defaults (40/80/150 ms) move to the current ones; custom values stay.
+if (settings.windows && settings.windows.perfect === 40 && settings.windows.good === 80 && settings.windows.ok === 150) {
+  settings.windows = { ...DEFAULT_WINDOWS }; save();
+}
 
 const COLOURS = { blue: '#1f7ae0', red: '#e0352b', green: '#2fa84f', orange: '#f28a00' };
 const GRADE_COLOURS = { perfect: '#2fa84f', good: '#1f7ae0', ok: '#f28a00', miss: '#e0352b', extra: '#7a7f8c' };

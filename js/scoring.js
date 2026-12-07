@@ -1,6 +1,6 @@
 // Matching detected hits to the expected hits, and scoring.
 
-export const DEFAULT_WINDOWS = { perfect: 40, good: 80, ok: 150 }; // ms, either side
+export const DEFAULT_WINDOWS = { perfect: 60, good: 100, ok: 150 }; // ms, either side
 export const POINTS = { perfect: 100, good: 75, ok: 40, miss: 0 };
 export const EXTRA_PENALTY = 20; // points taken off for each extra hit inside a section
 
