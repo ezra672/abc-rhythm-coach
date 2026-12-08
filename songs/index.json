@@ -38,5 +38,25 @@
       "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY205ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzFNeTQ1T1RVNU1qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--216fda335726a1ecb38400fae3781b4df066e4a2"
     },
     "available": true
+  },
+  {
+    "id": "l2-hall-of-fame",
+    "title": "Hall of Fame",
+    "lesson": 2,
+    "subtitle": "Lesson 2",
+    "timing": "songs/l2-hall-of-fame.json",
+    "levels": {
+      "A": "media/l2-hall-of-fame-a.mp4",
+      "B": "media/l2-hall-of-fame-b.mp4",
+      "C": "media/l2-hall-of-fame-c.mp4",
+      "D": "media/l2-hall-of-fame-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVHQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveU1Eb3dOaTR3T1RZMk1EVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--d70f7b79c9fca1a256a91773518d5755f471c6a8",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVDk5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFPUzR4T0RnM09UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c69c011fb13ed5088887a5215617fcbbd373e213",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVWQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFNaTR6TURNME1UVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3d20511537917929deb04527a3a7f5fa6a108bef",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVU45ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzBOaTR6TlRNd09URmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--8659f84c090722dc2f26c6f340c44178d58833b9"
+    },
+    "available": true
   }
 ]
