@@ -484,7 +484,7 @@ function drawLane(songNow, r, hits) {
       g.strokeStyle = GRADE_COLOURS[n.grade]; g.lineWidth = 4;
       g.beginPath(); g.arc(x, y, 22, 0, Math.PI * 2); g.stroke();
     }
-    g.fillStyle = '#fff'; g.font = '800 14px Nunito, ui-rounded, system-ui, sans-serif';
+    g.fillStyle = '#fff'; g.font = '700 14px "BB Rounded", ui-rounded, system-ui, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n.count, x, y + 1);
   }
   g.fillStyle = '#1b1d24';
@@ -497,7 +497,7 @@ function drawLane(songNow, r, hits) {
     const next = notes.find(n => n.t > songNow);
     const prev = [...notes].reverse().find(n => n.t <= songNow);
     if (next && next.t - songNow > 1.5 && (!prev || songNow - prev.t > 0.8)) {
-      g.fillStyle = '#646a78'; g.font = '700 16px Nunito, ui-rounded, system-ui, sans-serif'; g.textAlign = 'center';
+      g.fillStyle = '#646a78'; g.font = '700 16px "BB Rounded", ui-rounded, system-ui, sans-serif'; g.textAlign = 'center';
       g.fillText(`Break – get ready (${Math.ceil(next.t - songNow)})`, (hitX + W) / 2, 22);
     }
   }
@@ -547,7 +547,7 @@ function drawChart(res, r) {
   g.fillStyle = 'rgba(31,122,224,0.08)'; g.fillRect(padL, yOf(w.good), W - padL - padR, yOf(-w.good) - yOf(w.good));
   g.fillStyle = 'rgba(47,168,79,0.14)'; g.fillRect(padL, yOf(w.perfect), W - padL - padR, yOf(-w.perfect) - yOf(w.perfect));
   g.strokeStyle = '#1b1d24'; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, yOf(0)); g.lineTo(W - padR, yOf(0)); g.stroke();
-  g.fillStyle = '#646a78'; g.font = '12px system-ui, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.fillStyle = '#646a78'; g.font = '600 12px "BB Rounded", system-ui, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
   [[max, `${max} ms late`], [0, 'on time'], [-max, `${max} ms early`]].forEach(([v, l]) => g.fillText(l, padL - 6, yOf(v)));
   // Section dividers
   g.strokeStyle = '#e3e5ea';
