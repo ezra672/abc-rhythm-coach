@@ -3,7 +3,7 @@
 //   3 stars  -> a fanfare and a cheering crowd, and a few fireworks videos
 //   100%     -> the 100% sound and a whole sky of fireworks videos
 // The teacher's own sounds and fireworks clips (songs/celebrations.json) are used once loaded;
-// until then, or if they can't load, the built-in sounds and drawn fireworks below are used.
+// if a sound can't load, the built-in one below plays instead (no fireworks without the clips).
 
 import { unzipFirst } from './audio-engine.js';
 
@@ -93,67 +93,6 @@ export function cheer(ctx, at = ctx.currentTime + 0.05) {
   return t0 + len;
 }
 
-// 100%: fireworks drawn over the page, with a whoosh before each burst and a bang.
-export function fireworks(ctx, { bursts = 9, sound = true } = {}) {
-  const cv = document.createElement('canvas');
-  cv.className = 'fireworks';
-  document.body.appendChild(cv);
-  const dpr = window.devicePixelRatio || 1;
-  const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
-  const g = cv.getContext('2d');
-  const colours = ['#1f7ae0', '#e0352b', '#2fa84f', '#f28a00', '#f2b400', '#b44be0'];
-  const parts = [];
-  const start = performance.now();
-  const plan = Array.from({ length: bursts }, (_, i) => ({
-    at: 200 + i * 380 + Math.random() * 200,
-    x: W * (0.15 + Math.random() * 0.7), y: H * (0.15 + Math.random() * 0.35),
-    c: colours[i % colours.length], done: false,
-  }));
-  const dest = sound && ctx ? out(ctx, 0.5) : null;
-  const noise = dest ? noiseBuffer(ctx, 1.2) : null;
-  if (dest) for (const b of plan) {
-    const tb = ctx.currentTime + b.at / 1000;
-    // whoosh up
-    const w = ctx.createBufferSource(); w.buffer = noise;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 4;
-    bp.frequency.setValueAtTime(600, tb - 0.35); bp.frequency.exponentialRampToValueAtTime(3000, tb);
-    const wg = ctx.createGain(); wg.gain.setValueAtTime(0, tb - 0.35); wg.gain.linearRampToValueAtTime(0.12, tb - 0.05); wg.gain.linearRampToValueAtTime(0, tb);
-    w.connect(bp).connect(wg).connect(dest); w.start(Math.max(ctx.currentTime, tb - 0.35)); w.stop(tb + 0.05);
-    // bang + crackle
-    const bang = ctx.createBufferSource(); bang.buffer = noise;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
-    const bg = ctx.createGain(); bg.gain.setValueAtTime(0.9, tb); bg.gain.exponentialRampToValueAtTime(0.001, tb + 0.6);
-    bang.connect(lp).connect(bg).connect(dest); bang.start(tb); bang.stop(tb + 0.7);
-    for (let k = 0; k < 8; k++) {
-      const tc = tb + 0.15 + Math.random() * 0.6;
-      const c = ctx.createBufferSource(); c.buffer = noise;
-      const cg = ctx.createGain(); cg.gain.setValueAtTime(0.25, tc); cg.gain.exponentialRampToValueAtTime(0.001, tc + 0.03);
-      c.connect(cg).connect(dest); c.start(tc, Math.random()); c.stop(tc + 0.04);
-    }
-  }
-  const frame = now => {
-    const t = now - start;
-    for (const b of plan) if (!b.done && t >= b.at) {
-      b.done = true;
-      for (let i = 0; i < 110; i++) {
-        const a = Math.random() * Math.PI * 2, s = (2 + Math.random() * 5) * dpr;
-        parts.push({ x: b.x, y: b.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: (3 + Math.random() * 2.5) * dpr, c: Math.random() < 0.8 ? b.c : '#f2b400' });
-      }
-    }
-    g.clearRect(0, 0, W, H);
-    for (const p of parts) {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.06 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.01;
-      if (p.life <= 0) continue;
-      g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.c;
-      g.beginPath(); g.arc(p.x, p.y, p.r * (0.5 + 0.5 * p.life), 0, Math.PI * 2); g.fill();
-    }
-    g.globalAlpha = 1;
-    const lastBurst = plan[plan.length - 1].at;
-    if (t < lastBurst + 2200) requestAnimationFrame(frame); else cv.remove();
-  };
-  requestAnimationFrame(frame);
-}
-
 // ---------- the teacher's own files ----------
 const assets = { sounds: {}, clips: {}, threeStars: [], hundred: [] };
 let loading = null;
@@ -187,7 +126,11 @@ function playSound(ctx, buf, at = ctx.currentTime + 0.05) {
 // Fireworks clips (fireworks on black) laid over the page with a "screen" blend, so only the
 // bursts show. Each video sits straight on the page (not inside a container, which would blend
 // only with itself and show the black); a separate layer below dims the page like a night sky.
-function videoFireworks(urls, { dim = 0.5, spacing = 0.6, delay = 0.3, spread = 0.28 } = {}) {
+const SPEED = 1.75;  // fireworks play faster than filmed, so they burst quickly
+
+// Each clip starts at a random moment between `delay` and `delay + window` seconds (the first one
+// right at `delay`), so the bursts don't all go off together.
+function videoFireworks(urls, { dim = 0.5, delay = 0.3, window = 1.5, spread = 0.28 } = {}) {
   if (!urls.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   const sky = document.createElement('div');
   sky.className = 'fw-sky';
@@ -204,11 +147,12 @@ function videoFireworks(urls, { dim = 0.5, spacing = 0.6, delay = 0.3, spread = 
     Object.assign(v.style, { width: w + 'px', height: h + 'px', left: (cx - w / 2) + 'px', top: (cy - h / 2) + 'px',
       transform: Math.random() < 0.5 ? 'scaleX(-1)' : 'none' });
     document.body.appendChild(v);
-    const start = (delay + i * spacing) * 1000;
-    setTimeout(() => v.play().catch(() => v.remove()), start);
+    const start = (delay + (i === 0 ? 0 : Math.random() * window)) * 1000;
+    v.defaultPlaybackRate = v.playbackRate = SPEED;
+    setTimeout(() => { v.playbackRate = SPEED; v.play().catch(() => v.remove()); }, start);
     v.addEventListener('ended', () => v.remove());
     v.addEventListener('error', () => v.remove());
-    end = Math.max(end, start + 9000);
+    end = Math.max(end, start + 6000);
   });
   // Clear the sky once the last clip is done (or after a safety limit).
   const t0 = performance.now();
@@ -231,10 +175,10 @@ export function celebrate(ctx, percent, starCount) {
   const S = assets.sounds;
   if (Math.round(percent) >= 100) {
     S['100'] ? playSound(ctx, S['100']) : cheer(ctx);
-    if (!videoFireworks(shuffle(clipsFor(assets.hundred)), { dim: 0.78, spacing: 0.45, delay: 0.1 })) fireworks(ctx, { sound: !S['100'] });
+    videoFireworks(shuffle(clipsFor(assets.hundred)), { dim: 0.78, delay: 0.1, window: 2.2 });
   } else if (starCount >= 3) {
     S['3'] ? playSound(ctx, S['3']) : cheer(ctx);
-    videoFireworks(clipsFor(assets.threeStars), { dim: 0.7, spacing: 0.9, delay: 0.5, spread: 0.22 });
+    videoFireworks(shuffle(clipsFor(assets.threeStars)), { dim: 0.7, delay: 0.4, window: 1.0, spread: 0.22 });
   } else if (starCount === 2) {
     S['2'] ? playSound(ctx, S['2']) : jingle(ctx);
   }
