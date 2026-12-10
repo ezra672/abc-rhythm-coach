@@ -175,7 +175,7 @@ export class AudioEngine {
 // Kajabi only accepts some file types in its Media Library, so song videos may be uploaded
 // inside an uncompressed ZIP (made with `zip -0`). Returns the first file's bytes, or the input
 // unchanged if it is not a ZIP.
-function unzipFirst(buf) {
+export function unzipFirst(buf) {
   const v = new DataView(buf);
   if (buf.byteLength < 30 || v.getUint32(0, true) !== 0x04034b50) return buf;
   if (v.getUint16(8, true) !== 0) throw new Error('Song ZIP must be uncompressed (zip -0)');

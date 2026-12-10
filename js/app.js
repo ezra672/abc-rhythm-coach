@@ -1,6 +1,6 @@
 import { AudioEngine } from './audio-engine.js';
 import { DEFAULT_DETECTOR, sensitivityToThreshold } from './onset-detector.js';
-import { celebrate } from './celebrate.js';
+import { celebrate, loadCelebrations } from './celebrate.js';
 import { DEFAULT_WINDOWS, buildNotes, minNoteGap, scoreRun, LiveJudge, stars, cheerText, timingTip } from './scoring.js';
 
 const $ = id => document.getElementById(id);
@@ -41,7 +41,7 @@ const fetchFromHost = path => new Promise((resolve, reject) => {
 });
 // Levels this device can play: on a Kajabi page, the ones uploaded to Kajabi; elsewhere, local files.
 const levelsOf = meta => Object.keys(meta.levels || {}).filter(k => EMBEDDED ? meta.files?.[k] : true);
-window.rc = { engine }; // handy for debugging in the console
+window.rc = { engine, celebrate: (pct, st) => celebrate(engine.ctx, pct, st) }; // handy for debugging in the console
 
 // ---------- settings ----------
 const STORE = 'abcdrum.rhythm.v1';
@@ -284,6 +284,10 @@ async function openSong(meta) {
   show('play');
   $('play-title').textContent = meta.title;
   if (!engine.ctx) engine.ctx = new AudioContext({ latencyHint: 'interactive' });
+  // Celebration sounds and fireworks: fetched quietly in the background, ready by the results.
+  loadCelebrations(engine.ctx, (path, local) => EMBEDDED
+    ? (path ? fetchFromHost(path) : Promise.reject(new Error('not uploaded yet')))
+    : fetch(local).then(r => { if (!r.ok) throw new Error(local); return r.arrayBuffer(); }));
   const song = await (await fetch(meta.timing)).json();
   cur = { meta, song };
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;

@@ -1,7 +1,11 @@
-// Results celebrations, all made in the browser (no sound files):
+// Results celebrations:
 //   2 stars  -> a short jingle
-//   3 stars  -> a fanfare and a cheering crowd
-//   100%     -> fireworks on screen (with their whoosh and bangs) as well
+//   3 stars  -> a fanfare and a cheering crowd, and a few fireworks videos
+//   100%     -> the 100% sound and a whole sky of fireworks videos
+// The teacher's own sounds and fireworks clips (songs/celebrations.json) are used once loaded;
+// until then, or if they can't load, the built-in sounds and drawn fireworks below are used.
+
+import { unzipFirst } from './audio-engine.js';
 
 const NOTE = n => 440 * Math.pow(2, (n - 69) / 12); // MIDI note -> Hz
 
@@ -150,11 +154,88 @@ export function fireworks(ctx, { bursts = 9, sound = true } = {}) {
   requestAnimationFrame(frame);
 }
 
+// ---------- the teacher's own files ----------
+const assets = { sounds: {}, clips: {}, threeStars: [], hundred: [] };
+let loading = null;
+
+// Load the celebration files once. getBytes(kajabiPath, localPath) -> Promise<ArrayBuffer>.
+export function loadCelebrations(ctx, getBytes) {
+  if (loading) return loading;
+  loading = (async () => {
+    const cfg = await (await fetch('songs/celebrations.json')).json();
+    assets.threeStars = cfg.three_stars || []; assets.hundred = cfg.hundred || [];
+    const jobs = [];
+    for (const [k, path] of Object.entries(cfg.sounds || {})) {
+      jobs.push(getBytes(path, `media/celebrate-${k}.m4a`)
+        .then(b => ctx.decodeAudioData(unzipFirst(b)))
+        .then(buf => { assets.sounds[k] = buf; }));
+    }
+    for (const [n, path] of Object.entries(cfg.fireworks || {})) {
+      jobs.push(getBytes(path, `media/fireworks-${n}.mp4`)
+        .then(b => { assets.clips[n] = URL.createObjectURL(new Blob([unzipFirst(b)], { type: 'video/mp4' })); }));
+    }
+    await Promise.allSettled(jobs);   // whatever loaded is used; the rest falls back to built-in
+  })().catch(() => {});
+  return loading;
+}
+
+function playSound(ctx, buf, at = ctx.currentTime + 0.05) {
+  const s = ctx.createBufferSource(); s.buffer = buf;
+  s.connect(ctx.destination); s.start(at);
+}
+
+// Fireworks clips (fireworks on black) laid over the page with a "screen" blend, so only the
+// bursts show. Each video sits straight on the page (not inside a container, which would blend
+// only with itself and show the black); a separate layer below dims the page like a night sky.
+function videoFireworks(urls, { dim = 0.5, spacing = 0.6, delay = 0.3, spread = 0.28 } = {}) {
+  if (!urls.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const sky = document.createElement('div');
+  sky.className = 'fw-sky';
+  document.body.appendChild(sky);
+  requestAnimationFrame(() => { sky.style.opacity = dim; });
+  const W = innerWidth, H = innerHeight;
+  let end = 0;
+  urls.forEach((url, i) => {
+    const v = document.createElement('video');
+    v.className = 'fw-clip'; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    const scale = 0.75 + Math.random() * 0.5;
+    const w = Math.max(W, H * 16 / 9) * scale, h = w * 9 / 16;
+    const cx = W / 2 + (Math.random() * 2 - 1) * spread * W, cy = H / 2 + (Math.random() * 2 - 1) * spread * 0.6 * H;
+    Object.assign(v.style, { width: w + 'px', height: h + 'px', left: (cx - w / 2) + 'px', top: (cy - h / 2) + 'px',
+      transform: Math.random() < 0.5 ? 'scaleX(-1)' : 'none' });
+    document.body.appendChild(v);
+    const start = (delay + i * spacing) * 1000;
+    setTimeout(() => v.play().catch(() => v.remove()), start);
+    v.addEventListener('ended', () => v.remove());
+    v.addEventListener('error', () => v.remove());
+    end = Math.max(end, start + 9000);
+  });
+  // Clear the sky once the last clip is done (or after a safety limit).
+  const t0 = performance.now();
+  const check = setInterval(() => {
+    if (!document.querySelector('video.fw-clip') || performance.now() > t0 + end) {
+      clearInterval(check); document.querySelectorAll('video.fw-clip').forEach(v => v.remove());
+      sky.style.opacity = 0; setTimeout(() => sky.remove(), 700);
+    }
+  }, 250);
+  return true;
+}
+
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const clipsFor = list => list.map(n => assets.clips[n]).filter(Boolean);
+
 // Pick the celebration for a result.
 export function celebrate(ctx, percent, starCount) {
   if (!ctx) return;
   if (ctx.state !== 'running') ctx.resume();
-  if (Math.round(percent) >= 100) { cheer(ctx); fireworks(ctx); }
-  else if (starCount >= 3) cheer(ctx);
-  else if (starCount === 2) jingle(ctx);
+  const S = assets.sounds;
+  if (Math.round(percent) >= 100) {
+    S['100'] ? playSound(ctx, S['100']) : cheer(ctx);
+    if (!videoFireworks(shuffle(clipsFor(assets.hundred)), { dim: 0.78, spacing: 0.45, delay: 0.1 })) fireworks(ctx, { sound: !S['100'] });
+  } else if (starCount >= 3) {
+    S['3'] ? playSound(ctx, S['3']) : cheer(ctx);
+    videoFireworks(clipsFor(assets.threeStars), { dim: 0.7, spacing: 0.9, delay: 0.5, spread: 0.22 });
+  } else if (starCount === 2) {
+    S['2'] ? playSound(ctx, S['2']) : jingle(ctx);
+  }
 }
