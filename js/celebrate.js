@@ -128,17 +128,54 @@ function playSound(ctx, buf, at = ctx.currentTime + 0.05) {
 // only with itself and show the black); a separate layer below dims the page like a night sky.
 const SPEED = 1.75;  // fireworks play faster than filmed, so they burst quickly
 
+// When each clip's fireworks are on screen (clip seconds, measured from the files) and how busy it is.
+const CLIP_POPS = { 1: [0.7, 5.6, 3], 2: [0.4, 4.9, 4], 3: [0.5, 6.8, 9], 4: [0.3, 4.9, 7],
+                    5: [0.4, 4.9, 4], 6: [0.4, 4.9, 4], 7: [0.2, 4.9, 8] };
+
+// One firework pop: a sharp bang with a low thump, then a sprinkle of crackles.
+export function pop(ctx, at, pan, vol) {
+  const out = ctx.createStereoPanner(); out.pan.value = pan; out.connect(ctx.destination);
+  const len = Math.floor(ctx.sampleRate * 0.5), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const bang = ctx.createBufferSource(); bang.buffer = buf;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2500 + Math.random() * 2500, at);
+  lp.frequency.exponentialRampToValueAtTime(300, at + 0.35);
+  const g = ctx.createGain(); g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.4);
+  bang.connect(lp).connect(g).connect(out); bang.start(at); bang.stop(at + 0.45);
+  const th = ctx.createOscillator(); th.frequency.setValueAtTime(110, at); th.frequency.exponentialRampToValueAtTime(40, at + 0.2);
+  const tg = ctx.createGain(); tg.gain.setValueAtTime(vol * 0.9, at); tg.gain.exponentialRampToValueAtTime(0.001, at + 0.25);
+  th.connect(tg).connect(out); th.start(at); th.stop(at + 0.3);
+  const n = 4 + Math.floor(Math.random() * 8);
+  for (let i = 0; i < n; i++) {
+    const t = at + 0.25 + Math.random() * 0.9;
+    const c = ctx.createBufferSource(); c.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000 + Math.random() * 4000;
+    const cg = ctx.createGain(); cg.gain.setValueAtTime(vol * (0.15 + Math.random() * 0.2), t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+    c.connect(hp).connect(cg).connect(out); c.start(t, Math.random() * 0.4, 0.04);
+  }
+}
+
+// Pops for one clip, spread over the moments its fireworks are showing.
+function clipPops(ctx, clipNo, pan, vol) {
+  const [on, off, count] = CLIP_POPS[clipNo] || [0.4, 4.9, 4];
+  const now = ctx.currentTime;
+  for (let i = 0; i < count; i++) {
+    const t = on + (off - on) * ((i + Math.random()) / count);   // even-ish, with a little randomness
+    pop(ctx, now + t / SPEED, pan, vol * (0.6 + Math.random() * 0.4));
+  }
+}
+
 // Each clip starts at a random moment between `delay` and `delay + window` seconds (the first one
 // right at `delay`), so the bursts don't all go off together.
-function videoFireworks(urls, { dim = 0.5, delay = 0.3, window = 1.5, spread = 0.28 } = {}) {
-  if (!urls.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+function videoFireworks(ctx, clips, { dim = 0.5, delay = 0.3, window = 1.5, spread = 0.28, popVol = 0.35 } = {}) {
+  if (!clips.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   const sky = document.createElement('div');
   sky.className = 'fw-sky';
   document.body.appendChild(sky);
   requestAnimationFrame(() => { sky.style.opacity = dim; });
   const W = innerWidth, H = innerHeight;
   let end = 0;
-  urls.forEach((url, i) => {
+  clips.forEach(({ n, url }, i) => {
     const v = document.createElement('video');
     v.className = 'fw-clip'; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
     const scale = 0.75 + Math.random() * 0.5;
@@ -147,6 +184,8 @@ function videoFireworks(urls, { dim = 0.5, delay = 0.3, window = 1.5, spread = 0
     Object.assign(v.style, { width: w + 'px', height: h + 'px', left: (cx - w / 2) + 'px', top: (cy - h / 2) + 'px',
       transform: Math.random() < 0.5 ? 'scaleX(-1)' : 'none' });
     document.body.appendChild(v);
+    const pan = Math.max(-0.8, Math.min(0.8, (cx / W) * 2 - 1));
+    v.addEventListener('playing', () => clipPops(ctx, n, pan, popVol), { once: true });
     const start = (delay + (i === 0 ? 0 : Math.random() * window)) * 1000;
     v.defaultPlaybackRate = v.playbackRate = SPEED;
     setTimeout(() => { v.playbackRate = SPEED; v.play().catch(() => v.remove()); }, start);
@@ -166,7 +205,7 @@ function videoFireworks(urls, { dim = 0.5, delay = 0.3, window = 1.5, spread = 0
 }
 
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-const clipsFor = list => list.map(n => assets.clips[n]).filter(Boolean);
+const clipsFor = list => list.filter(n => assets.clips[n]).map(n => ({ n, url: assets.clips[n] }));
 
 // Pick the celebration for a result.
 export function celebrate(ctx, percent, starCount) {
@@ -175,10 +214,10 @@ export function celebrate(ctx, percent, starCount) {
   const S = assets.sounds;
   if (Math.round(percent) >= 100) {
     S['100'] ? playSound(ctx, S['100']) : cheer(ctx);
-    videoFireworks(shuffle(clipsFor(assets.hundred)), { dim: 0.78, delay: 0.1, window: 2.2 });
+    videoFireworks(ctx, shuffle(clipsFor(assets.hundred)), { dim: 0.78, delay: 0.1, window: 2.2, popVol: 0.22 });
   } else if (starCount >= 3) {
     S['3'] ? playSound(ctx, S['3']) : cheer(ctx);
-    videoFireworks(shuffle(clipsFor(assets.threeStars)), { dim: 0.7, delay: 0.4, window: 1.0, spread: 0.22 });
+    videoFireworks(ctx, shuffle(clipsFor(assets.threeStars)), { dim: 0.7, delay: 0.4, window: 1.0, spread: 0.22, popVol: 0.35 });
   } else if (starCount === 2) {
     S['2'] ? playSound(ctx, S['2']) : jingle(ctx);
   }
