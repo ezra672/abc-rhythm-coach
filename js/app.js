@@ -352,6 +352,8 @@ $('btn-start').onclick = async () => {
     if (confirm('Set up your microphone and timing first? (Needed for a fair score.)')) show('setup');
     return;
   }
+  // Bring the video, score and moving timeline into view (also scrolls the lesson page around the app).
+  document.querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
   try { await ensureEngine(); } catch (err) { alert('Could not open the microphone: ' + err.message); return; }
   startRun();
 };
