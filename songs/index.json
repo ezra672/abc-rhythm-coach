@@ -78,5 +78,25 @@
       "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ2VGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3dOUzQzTVRNNE1qSmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--b4ac9636ecb66071af6e00276d3d384b0bb1762d"
     },
     "available": true
+  },
+  {
+    "id": "l5-against-all-odds",
+    "title": "Against All Odds",
+    "lesson": 5,
+    "subtitle": "Lesson 5",
+    "timing": "songs/l5-against-all-odds.json",
+    "levels": {
+      "A": "media/l5-against-all-odds-a.mp4",
+      "B": "media/l5-against-all-odds-b.mp4",
+      "C": "media/l5-against-all-odds-c.mp4",
+      "D": "media/l5-against-all-odds-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENFBaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9EbzBNQzQyTlRneU5UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--2c7224cd7e6d52befedb27aca755c8a3310d0088",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENGZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3pOQzQyTkRZek5ETmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3fedfabd3bdae0c203a8d5f2d8334f660b51aaa7",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENHZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lOaTQ0TlRnNE5qVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--f9672d2867d3c68b2de12b723d213e8ac378976d",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENC9aaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lNQzR4TWprME56WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--37922f790017e12b1e2abf03f93528859764aaeb"
+    },
+    "available": true
   }
 ]
