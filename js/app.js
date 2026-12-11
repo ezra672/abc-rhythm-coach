@@ -213,7 +213,7 @@ function updateThresholdMarker() {
 $('mic-select').onchange = async e => {
   settings.deviceId = e.target.value; settings.latencyMs = null; save();
   await engine.openMic(settings.deviceId);
-  $('cal-result').textContent = 'Microphone changed - please redo the timing check.';
+  $('cal-result').textContent = 'Microphone changed - please redo the mic setup.';
   renderChip();
 };
 $('sens').oninput = e => {
@@ -258,9 +258,9 @@ $('btn-phones').onclick = async () => {
 
 $('btn-cal').onclick = async () => {
   await ensureEngine();
-  const btn = $('btn-cal'); btn.disabled = true; btn.textContent = 'Listen... play on the solid dots';
+  const btn = $('btn-cal'); btn.disabled = true; btn.textContent = 'Listening... stay quiet';
   setRefractory(150);
-  const COUNT = 4, PLAY = 12, gap = 0.75;
+  const COUNT = 0, PLAY = 12, gap = 0.75; // the microphone hears the clicks from the speakers
   const beats = $('cal-beats');
   beats.innerHTML = Array.from({ length: COUNT + PLAY }, (_, i) => `<span class="${i < COUNT ? 'count' : ''}"></span>`).join('');
   const t0 = engine.now() + 0.8;
@@ -283,9 +283,9 @@ $('btn-cal').onclick = async () => {
     offsets.push((best.time - c) * 1000);
     dots[COUNT + i].classList.add('hit');
   });
-  btn.disabled = false; btn.textContent = 'Redo timing check';
+  btn.disabled = false; btn.textContent = 'Redo mic setup';
   if (offsets.length < 8) {
-    setResult('cal-result', false, `Only heard ${offsets.length} of 12 hits. Check the microphone step (sensitivity) and try again.`);
+    setResult('cal-result', false, `Only heard ${offsets.length} of 12 clicks. Unplug your headphones, turn your speakers up and try again.`);
     return;
   }
   const sorted = [...offsets].sort((a, b) => a - b);
@@ -295,8 +295,9 @@ $('btn-cal').onclick = async () => {
   $('latency').value = Math.round(median);
   $('step-cal').classList.add('done');
   setResult('cal-result', mad <= 30,
-    `Device delay: ${Math.round(median)} ms (heard ${offsets.length}/12 hits, typical spread ±${Math.round(mad)} ms).` +
-    (mad > 30 ? ' Your hits were quite uneven - redo it for a more accurate result.' : ' Saved.'));
+    `Device delay: ${Math.round(median)} ms (heard ${offsets.length}/12 clicks).` +
+    (mad > 30 ? ' The clicks sounded uneven - is the room noisy? Try again somewhere quieter.' : ' Saved. Now plug your headphones back in.'));
+  if (engine.ready) showMicControls();
 };
 
 // ---------- play ----------

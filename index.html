@@ -29,13 +29,36 @@
   <!-- SETUP -->
   <section id="setup" class="screen" hidden>
     <h1>Set up</h1>
-    <p class="lead">Three quick steps. You only need to do this once on each device (redo it if you change microphone or headphones).</p>
+    <p class="lead">Three quick steps. You only need to do this once on each device (redo it if you change computer, microphone or headphones).</p>
 
-    <div class="card step" id="step-mic">
+    <div class="card step" id="step-cal">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h2>Microphone</h2>
-        <p>Allow the microphone, then hit your drum a few times. The circle should flash <b>once for every hit</b>.</p>
+        <h2>Mic setup</h2>
+        <p><b>Unplug your headphones</b> so the sound comes out of your computer speakers. In a quiet room, press the button and <b>let the 12 dots play</b>. Don't make any noise - the app listens to the clicks to measure your device's delay.</p>
+        <div id="cal-beats" class="cal-beats"></div>
+        <button id="btn-cal" class="btn primary">Start mic setup</button>
+        <p id="cal-result" class="result"></p>
+      </div>
+    </div>
+
+    <div class="card step" id="step-phones">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h2>Headphones check</h2>
+        <p>Now <b>plug your headphones back in</b>, put them on and <b>stay still</b>. The app plays a few clicks and checks the microphone can't hear them.
+          (With speakers, the microphone would hear the song's drums and score them as yours.)</p>
+        <p class="hint">Use wired headphones. Bluetooth headphones add a delay that makes your timing look late.</p>
+        <button id="btn-phones" class="btn">Run check</button>
+        <p id="phones-result" class="result"></p>
+      </div>
+    </div>
+
+    <div class="card step" id="step-mic">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h2>Drum check</h2>
+        <p>Hit your drum a few times. The circle should flash <b>once for every hit</b>.</p>
         <button id="btn-mic" class="btn primary">Allow microphone</button>
         <div id="mic-controls" hidden>
           <label class="field">Input
@@ -50,28 +73,6 @@
           </label>
           <p class="hint">Missing soft hits? Turn sensitivity up. One hit flashing twice, or flashes when you're not playing? Turn it down.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="card step" id="step-phones">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <h2>Headphones check</h2>
-        <p>Put your headphones on and <b>stay still</b>. The app plays a few clicks and checks the microphone can't hear them.
-          (With speakers, the microphone would hear the song's drums and score them as yours.)</p>
-        <button id="btn-phones" class="btn">Run check</button>
-        <p id="phones-result" class="result"></p>
-      </div>
-    </div>
-
-    <div class="card step" id="step-cal">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <h2>Timing check</h2>
-        <p>You'll hear 4 count-in clicks (higher), then <b>play along with the next 12 clicks</b>. This measures the delay of your device so your score is fair.</p>
-        <div id="cal-beats" class="cal-beats"></div>
-        <button id="btn-cal" class="btn">Start timing check</button>
-        <p id="cal-result" class="result"></p>
       </div>
     </div>
 
