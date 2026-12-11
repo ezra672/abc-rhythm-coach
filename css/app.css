@@ -64,6 +64,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .song-art { height: 110px; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(120deg, #e9f5ff, #f1ebff 50%, #ffeaf2); }
 .song-art i { width: 34px; height: 34px; border-radius: 50%; display: block; border: 3px solid rgba(0,0,0,.15); }
 .song-info { padding: 14px 18px 18px; }
+.back-lessons { margin-bottom: 12px; }
+.lesson-art { background: linear-gradient(120deg, #f1ebff, #ffeaf2 60%, #fff4dd); }
+.lesson-art b { width: 72px; height: 72px; border-radius: 50%; background: var(--pop); color: #fff; font-size: 38px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(109,74,255,.3); }
 .song-info h3 { margin: 0 0 2px; font-size: 22px; font-weight: 700; }
 .song-info p { margin: 0; color: var(--muted); font-size: 14px; }
 .song-meta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }

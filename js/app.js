@@ -98,6 +98,28 @@ const setRefractory = ms => engine.setDetector({ sensitivity: settings.sensitivi
 
 // ---------- home ----------
 let songIndex = [];
+let homeLesson = null; // the lesson picked on the home screen (when the app shows every lesson)
+$('btn-lessons').onclick = () => { homeLesson = null; renderHome(); window.scrollTo(0, 0); };
+const lessonsOf = list => [...new Set(list.map(s => s.lesson))].sort((a, b) => a - b);
+
+// With songs from several lessons, students pick a lesson first, then one of its songs.
+function renderLessons(list) {
+  $('home-title').textContent = 'Pick your lesson';
+  $('btn-lessons').hidden = true;
+  list.innerHTML = '';
+  for (const n of lessonsOf(songIndex)) {
+    const songs = songIndex.filter(s => s.lesson === n);
+    const b = document.createElement('button');
+    b.className = 'song';
+    b.innerHTML = `
+      <div class="song-art lesson-art"><b>${n}</b></div>
+      <div class="song-info"><h3>Lesson ${n}</h3><p>${songs.map(s => s.title).join(' · ')}</p>
+        <div class="song-meta"><span class="tag">${songs.length} song${songs.length > 1 ? 's' : ''}</span></div></div>`;
+    b.onclick = () => { homeLesson = n; renderHome(); window.scrollTo(0, 0); };
+    list.appendChild(b);
+  }
+}
+
 async function renderHome() {
   renderChip();
   if (!songIndex.length) {
@@ -106,10 +128,15 @@ async function renderHome() {
     if (ALLOWED) songIndex = songIndex.filter(s => ALLOWED.includes(s.id) && s.available);
     if (LESSON != null) songIndex = songIndex.filter(s => s.lesson === LESSON && s.available);
   }
-  if (LESSON != null) $('home-title').textContent = `Lesson ${LESSON} songs`;
   const list = $('song-list');
-  list.innerHTML = songIndex.length ? '' : '<p class="hint">No songs here yet.</p>';
-  for (const s of songIndex) {
+  const pickLesson = LESSON == null && !ALLOWED && lessonsOf(songIndex).length > 1;
+  if (pickLesson && homeLesson == null) return renderLessons(list);
+  const shown = pickLesson ? songIndex.filter(s => s.lesson === homeLesson) : songIndex;
+  const lessonNo = LESSON ?? (pickLesson ? homeLesson : null);
+  $('home-title').textContent = lessonNo != null ? `Lesson ${lessonNo} songs` : 'Pick a song';
+  $('btn-lessons').hidden = !pickLesson;
+  list.innerHTML = shown.length ? '' : '<p class="hint">No songs here yet.</p>';
+  for (const s of shown) {
     const b = document.createElement('button');
     b.className = 'song'; b.disabled = !s.available;
     const lv = levelsOf(s);
