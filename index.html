@@ -29,12 +29,12 @@
   <!-- SETUP -->
   <section id="setup" class="screen" hidden>
     <h1>Set up</h1>
-    <p class="lead">Three quick steps. You only need to do this once on each device (redo it if you change computer, microphone or headphones).</p>
+    <p class="lead">Four quick steps. You only need to do this once on each device (redo it if you change computer, microphone or headphones).</p>
 
     <div class="card step" id="step-cal">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h2>Mic setup</h2>
+        <h2>Quick mic setup</h2>
         <p><b>Unplug your headphones</b> so the sound comes out of your computer speakers. In a quiet room, press the button and <b>let the 12 dots play</b>. Don't make any noise - the app listens to the clicks to measure your device's delay.</p>
         <div id="cal-beats" class="cal-beats"></div>
         <button id="btn-cal" class="btn primary">Start mic setup</button>
@@ -42,8 +42,30 @@
       </div>
     </div>
 
-    <div class="card step" id="step-phones">
+    <div class="card step" id="step-mic">
       <div class="step-num">2</div>
+      <div class="step-body">
+        <h2>Sensitivity</h2>
+        <p>Sit where you'll play and hit your drum a few times. The circle should flash <b>once for every hit</b>, and stay still when you're quiet.</p>
+        <label class="field">Sensitivity <span id="sens-val"></span>
+          <input id="sens" type="range" min="0" max="100" step="1">
+        </label>
+        <p class="hint">Missing soft hits? Turn sensitivity up. One hit flashing twice, or flashes when you're not playing? Turn it down.</p>
+        <button id="btn-mic" class="btn">Turn on microphone</button>
+        <div id="mic-controls" hidden>
+          <div class="meter-row">
+            <div class="meter"><div id="meter-fill"></div><div id="meter-thresh"></div></div>
+            <div id="hit-flash" class="hit-flash">0</div>
+          </div>
+          <label class="field">Input
+            <select id="mic-select"></select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card step" id="step-phones">
+      <div class="step-num">3</div>
       <div class="step-body">
         <h2>Headphones check</h2>
         <p>Now <b>plug your headphones back in</b>, put them on and <b>stay still</b>. The app plays a few clicks and checks the microphone can't hear them.
@@ -54,25 +76,14 @@
       </div>
     </div>
 
-    <div class="card step" id="step-mic">
-      <div class="step-num">3</div>
+    <div class="card step" id="step-drum">
+      <div class="step-num">4</div>
       <div class="step-body">
         <h2>Drum check</h2>
-        <p>Hit your drum a few times. The circle should flash <b>once for every hit</b>.</p>
-        <button id="btn-mic" class="btn primary">Allow microphone</button>
-        <div id="mic-controls" hidden>
-          <label class="field">Input
-            <select id="mic-select"></select>
-          </label>
-          <div class="meter-row">
-            <div class="meter"><div id="meter-fill"></div><div id="meter-thresh"></div></div>
-            <div id="hit-flash" class="hit-flash">0</div>
-          </div>
-          <label class="field">Sensitivity <span id="sens-val"></span>
-            <input id="sens" type="range" min="0" max="100" step="1">
-          </label>
-          <p class="hint">Missing soft hits? Turn sensitivity up. One hit flashing twice, or flashes when you're not playing? Turn it down.</p>
-        </div>
+        <p>With your headphones on, sit where you'll play. Press the button, then <b>hit your drum 8 times</b>, slowly and evenly.</p>
+        <div class="meter-row"><div id="drum-count" class="hit-flash">0</div></div>
+        <button id="btn-drum" class="btn">Start drum check</button>
+        <p id="drum-result" class="result"></p>
       </div>
     </div>
 

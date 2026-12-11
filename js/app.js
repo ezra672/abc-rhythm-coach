@@ -45,7 +45,7 @@ window.rc = { engine, celebrate: (pct, st) => celebrate(engine.ctx, pct, st) }; 
 
 // ---------- settings ----------
 const STORE = 'abcdrum.rhythm.v1';
-const defaults = () => ({ sensitivity: DEFAULT_DETECTOR.sensitivity, latencyMs: null, deviceId: null, phonesOk: null, windows: { ...DEFAULT_WINDOWS }, best: {} });
+const defaults = () => ({ sensitivity: DEFAULT_DETECTOR.sensitivity, latencyMs: null, deviceId: null, phonesOk: null, drumOk: null, windows: { ...DEFAULT_WINDOWS }, best: {} });
 let settings = { ...defaults(), ...JSON.parse(localStorage.getItem(SIM ? STORE + '.sim' : STORE) || '{}') };
 const save = () => localStorage.setItem(SIM ? STORE + '.sim' : STORE, JSON.stringify(settings));
 // Devices that saved the first defaults (40/80/150 ms) move to the current ones; custom values stay.
@@ -165,10 +165,12 @@ function renderSetup() {
   $('step-mic').classList.toggle('done', engine.ready);
   $('step-phones').classList.toggle('done', settings.phonesOk === true);
   $('step-cal').classList.toggle('done', settings.latencyMs != null);
+  $('step-drum').classList.toggle('done', settings.drumOk === true);
   if (settings.phonesOk != null) setResult('phones-result', settings.phonesOk, settings.phonesOk ? 'Passed - the microphone can’t hear your headphones.' : 'The microphone heard the clicks. Use headphones and try again.');
   if (settings.latencyMs != null && !$('cal-result').textContent) setResult('cal-result', true, `Saved device delay: ${Math.round(settings.latencyMs)} ms.`);
   if (engine.ready) showMicControls();
   if (SIM) { $('btn-mic').textContent = 'Start test mode'; }
+  if (settings.drumOk != null) setResult('drum-result', settings.drumOk, settings.drumOk ? 'Passed - all 8 hits counted.' : 'Not passed yet - try the drum check again.');
 }
 function setResult(id, ok, text) { const el = $(id); el.textContent = text; el.className = 'result ' + (ok ? 'good' : 'bad'); }
 
@@ -238,6 +240,38 @@ function collectHits(untilCtx) {
     wait();
   });
 }
+
+// Drum check: the student hits 8 times; we count what the microphone heard.
+$('btn-drum').onclick = async () => {
+  try { await ensureEngine(); } catch (err) { alert('Could not open the microphone: ' + err.message); return; }
+  const btn = $('btn-drum'), box = $('drum-count'), WANT = 8;
+  btn.disabled = true; btn.textContent = 'Hit your drum 8 times...';
+  $('drum-result').textContent = '';
+  setRefractory(100);
+  let n = 0, lastAt = 0;
+  box.textContent = '0';
+  const off = engine.onHit(() => {
+    n++; lastAt = engine.now(); box.textContent = n; box.classList.add('on');
+    setTimeout(() => box.classList.remove('on'), 90);
+  });
+  const start = engine.now();
+  // Stop 1.5 s after the 8th hit (to catch double counts), or after 15 s.
+  await new Promise(res => {
+    const tick = () => {
+      const t = engine.now();
+      if ((n >= WANT && t - lastAt > 1.5) || t - start > 15) return res();
+      setTimeout(tick, 100);
+    };
+    tick();
+  });
+  off();
+  settings.drumOk = n === WANT; save();
+  setResult('drum-result', settings.drumOk, n === WANT ? 'Counted all 8 hits - you\u2019re ready to play!'
+    : n < WANT ? `Only heard ${n} of 8 hits. Turn the sensitivity up (step 2) and try again.`
+    : `Counted ${n} hits for 8 - some hits counted twice. Turn the sensitivity down (step 2) and try again.`);
+  $('step-drum').classList.toggle('done', settings.drumOk);
+  btn.disabled = false; btn.textContent = 'Redo drum check';
+};
 
 $('btn-phones').onclick = async () => {
   await ensureEngine();
