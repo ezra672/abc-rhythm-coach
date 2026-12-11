@@ -71,7 +71,10 @@ function show(id) {
 }
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
-  if (go) show(go.dataset.go);
+  if (!go) return;
+  // On a one-song page, "home" (logo, setup Done) means back to that song.
+  if (go.dataset.go === 'home' && document.documentElement.classList.contains('single-song')) return openSong(songIndex[0]);
+  show(go.dataset.go);
 });
 
 function renderChip() {
@@ -711,7 +714,12 @@ $('tuning').hidden = !(SIM || params.has('tuning'));
 show('home');
 // A lesson with a single song opens it straight away.
 if (ALLOWED || LESSON != null) {
-  renderHome().then(() => { if (songIndex.length === 1) openSong(songIndex[0]); });
+  renderHome().then(() => {
+    if (songIndex.length !== 1) return;
+    // One song on this page (e.g. a Beat Buddy song lesson): no song list to go back to.
+    document.documentElement.classList.add('single-song');
+    openSong(songIndex[0]);
+  });
 }
 
 // When embedded (e.g. in Kajabi), tell the host page how tall the app is so the iframe can fit it.

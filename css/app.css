@@ -185,3 +185,6 @@ video { width: 100%; height: 100%; display: block; }
 /* Fireworks videos: dim "night sky" layer, then each clip blended straight onto the page. */
 .fw-sky { position: fixed; inset: 0; background: #0d0a2a; opacity: 0; transition: opacity .5s; pointer-events: none; z-index: 49; }
 .fw-clip { position: fixed; mix-blend-mode: screen; pointer-events: none; z-index: 50; object-fit: cover; background: #000; }
+
+/* A page with just one song has no song list to return to. */
+.single-song #play [data-go="home"], .single-song #results [data-go="home"] { display: none; }
