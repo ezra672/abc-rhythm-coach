@@ -136,7 +136,14 @@ video { width: 100%; height: 100%; display: block; }
 .sections { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
 .sections th, .sections td { padding: 8px; border-bottom: 1px solid var(--line); }
 .sections th { color: var(--muted); font-size: 14px; }
-.res-actions { display: flex; gap: 12px; justify-content: center; margin: 10px 0 18px; }
+.res-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 10px 0 18px; }
+.review { margin: 0 0 18px; scroll-margin-top: 8px; }
+.review h2 { margin-top: 0; }
+.review .lane { margin-top: 0; background: #f7f4ff; }
+.review-controls { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
+.review-controls .btn { min-width: 110px; }
+.mix { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); }
+.mix input { accent-color: var(--grape); width: 160px; }
 .debug { text-align: left; color: var(--muted); }
 .debug summary { cursor: pointer; font-size: 14px; }
 .debug .btn { margin: 10px 8px 0 0; }

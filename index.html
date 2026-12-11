@@ -141,7 +141,17 @@
       </div>
       <div class="res-actions">
         <button id="btn-again" class="btn primary">Play again</button>
+        <button id="btn-review" class="btn" hidden>🎧 Listen back</button>
         <button class="btn" data-go="home">Back to songs</button>
+      </div>
+      <div id="review" class="review" hidden>
+        <h2>Listen back</h2>
+        <canvas id="review-lane" class="lane" height="120"></canvas>
+        <div class="review-controls">
+          <button id="btn-review-play" class="btn primary">Play</button>
+          <label class="mix">Music <input id="review-mix" type="range" min="0" max="100" value="55"> Your drums</label>
+        </div>
+        <p class="hint">Hear your own drumming with the music. The coloured dots are the song's hits; the black marks are your hits.</p>
       </div>
       <details id="tuning" class="debug" hidden>
         <summary>For tuning (send these to Claude)</summary>

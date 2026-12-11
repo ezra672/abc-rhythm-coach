@@ -64,6 +64,7 @@ const GRADE_COLOURS = { perfect: '#2fa84f', good: '#1f7ae0', ok: '#f28a00', miss
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => (s.hidden = s.id !== id));
   if (id !== 'play') stopRun(false);
+  if (id !== 'results') stopReview();
   if (id === 'home') renderHome();
   if (id === 'setup') renderSetup();
   window.scrollTo(0, 0);
@@ -465,8 +466,9 @@ function finishPass() {
 }
 
 // ---------- lane ----------
-function drawLane(songNow, r, hits) {
-  const cv = $('lane'), dpr = window.devicePixelRatio || 1;
+// replay: listening back - dots fade and the student's hits appear as the song reaches them.
+function drawLane(songNow, r, hits, cv = $('lane'), replay = false) {
+  const dpr = window.devicePixelRatio || 1;
   const W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -481,7 +483,7 @@ function drawLane(songNow, r, hits) {
   const tMin = songNow - hitX / px - 0.2, tMax = songNow + (W - hitX) / px + 0.2;
   for (const n of notes) {
     if (n.t < tMin || n.t > tMax) continue;
-    const x = xOf(n.t), past = n.grade != null;
+    const x = xOf(n.t), past = replay ? n.t <= songNow : n.grade != null;
     g.globalAlpha = past ? 0.35 : 1;
     g.fillStyle = COLOURS[n.icon_colour] || '#555';
     g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.fill();
@@ -495,7 +497,7 @@ function drawLane(songNow, r, hits) {
   }
   g.fillStyle = '#1b1d24';
   for (const h of hits) {
-    if (h.t < tMin || h.t > tMax) continue;
+    if (h.t < tMin || h.t > tMax || (replay && h.t > songNow)) continue;
     g.fillRect(xOf(h.t) - 2, y - 34, 4, 22);
   }
   // Break message
@@ -515,6 +517,8 @@ function showResultsFor(r) {
   const res = scoreRun(cur.song, r.notes, r.hits, settings.windows, r.range.sectionIds);
   const o = res.overall;
   lastSession = { r, res };
+  $('review').hidden = true;
+  $('btn-review').hidden = !engine.recChunks.length;
   const key = `${cur.meta.id}:${r.level}`, prevBest = settings.best[key];
   const newBest = r.part === 'all' && (prevBest == null || o.percent > prevBest);
   if (newBest) { settings.best[key] = o.percent; save(); }
@@ -571,6 +575,84 @@ function drawChart(res, r) {
 }
 
 $('btn-again').onclick = () => { show('play'); startRun(); };
+
+// ---------- listen back ----------
+// The microphone was recorded during the run. It is played with the music, lined up using the
+// measured delay, so the student hears their own drumming in time with the song.
+let review = null;
+function recordingBuffer() {
+  const chunks = engine.recChunks;
+  if (!chunks.length) return null;
+  const total = chunks.reduce((a, c) => a + c.data.length, 0);
+  const buffer = engine.ctx.createBuffer(1, total, engine.ctx.sampleRate), d = buffer.getChannelData(0);
+  let o = 0, peak = 0;
+  for (const c of chunks) { d.set(c.data, o); o += c.data.length; }
+  for (let i = 0; i < total; i++) { const a = Math.abs(d[i]); if (a > peak) peak = a; }
+  return { buffer, startTime: chunks[0].startTime, boost: Math.min(30, 0.9 / Math.max(peak, 1e-4)) };
+}
+
+function setMix() {
+  if (!review) return;
+  const v = Number($('review-mix').value) / 100;
+  review.musicGain.gain.value = Math.min(1, (1 - v) * 2) * 0.8;
+  review.drumGain.gain.value = Math.min(1, v * 2) * review.rec.boost;
+}
+$('review-mix').oninput = setMix;
+
+function stopReview() {
+  if (!review) return;
+  cancelAnimationFrame(review.raf);
+  for (const s of [review.music, review.mic]) { try { s.stop(); } catch {} s.disconnect(); }
+  review = null;
+  $('btn-review-play').textContent = 'Play';
+}
+
+async function startReview() {
+  stopReview();
+  if (!lastSession) return;
+  const { r, res } = lastSession;
+  const rec = lastSession.rec ??= recordingBuffer();
+  if (!rec) return;
+  const ctx = engine.ctx;
+  if (ctx.state !== 'running') await ctx.resume();
+  // Music only: the drumless track when the song has one, so the student's drums stand out.
+  let backing = cur.buffer;
+  if (r.level !== 'd' && levelsOf(cur.meta).includes('d')) {
+    $('btn-review-play').textContent = 'Loading...';
+    try { backing = (await loadLevel(cur.meta, 'd')).buffer; } catch {}
+  }
+  const { from, to } = r.range;
+  const at = ctx.currentTime + 0.15;
+  const music = ctx.createBufferSource(); music.buffer = backing;
+  const musicGain = ctx.createGain(); music.connect(musicGain).connect(ctx.destination);
+  music.start(at, from, to - from);
+  // Song time of the first recorded sample (the same sum the scoring uses for each hit).
+  const recSong = rec.startTime - r.songStart - r.latency;
+  const mic = ctx.createBufferSource(); mic.buffer = rec.buffer;
+  const drumGain = ctx.createGain(); mic.connect(drumGain).connect(ctx.destination);
+  const lead = recSong - from;
+  if (lead >= 0) mic.start(at + lead); else mic.start(at, -lead);
+  mic.stop(at + (to - from));
+  review = { music, mic, musicGain, drumGain, rec };
+  setMix();
+  $('btn-review-play').textContent = 'Stop';
+  const lane = { judge: { notes: res.notes } };
+  const frame = () => {
+    if (!review) return;
+    const songNow = engine.audibleTime() - at + from;
+    drawLane(songNow, lane, r.hits, $('review-lane'), true);
+    if (songNow > to + 0.3) { stopReview(); return; }
+    review.raf = requestAnimationFrame(frame);
+  };
+  review.raf = requestAnimationFrame(frame);
+}
+
+$('btn-review').onclick = () => {
+  $('review').hidden = false;
+  $('review').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  startReview();
+};
+$('btn-review-play').onclick = () => (review ? stopReview() : startReview());
 
 function download(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
