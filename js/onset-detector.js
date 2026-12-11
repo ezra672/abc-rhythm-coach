@@ -7,7 +7,7 @@
 // does not re-trigger). A short "refractory" gap stops one stroke counting twice.
 
 export const DEFAULT_DETECTOR = {
-  sensitivity: 30,     // 0..100, maps to an absolute threshold of -20..-60 dBFS (30 = -32 dBFS; was 50, too much room noise)
+  sensitivity: 42,     // 0..100, maps to an absolute threshold of -12..-60 dBFS (42 = -32 dBFS)
   highpassHz: 120,     // remove rumble / handling noise
   refractoryMs: 120,   // ignore re-triggers this soon after a hit (app sets it per song)
   riseRatio: 2.2,      // envelope must jump this much above the recent level
@@ -16,7 +16,8 @@ export const DEFAULT_DETECTOR = {
 };
 
 export function sensitivityToThreshold(sensitivity) {
-  const db = -20 - 0.4 * Math.max(0, Math.min(100, sensitivity));
+  // Bottom end extended from -20 to -12 dBFS (Dec 2026): the old lowest setting was still too sensitive.
+  const db = -12 - 0.48 * Math.max(0, Math.min(100, sensitivity));
   return Math.pow(10, db / 20);
 }
 

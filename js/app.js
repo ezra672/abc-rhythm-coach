@@ -45,16 +45,20 @@ window.rc = { engine, celebrate: (pct, st) => celebrate(engine.ctx, pct, st) }; 
 
 // ---------- settings ----------
 const STORE = 'abcdrum.rhythm.v1';
-const defaults = () => ({ sensitivity: DEFAULT_DETECTOR.sensitivity, latencyMs: null, deviceId: null, phonesOk: null, drumOk: null, windows: { ...DEFAULT_WINDOWS }, best: {} });
-let settings = { ...defaults(), ...JSON.parse(localStorage.getItem(SIM ? STORE + '.sim' : STORE) || '{}') };
+const defaults = () => ({ sensitivity: DEFAULT_DETECTOR.sensitivity, sensScale2: true, latencyMs: null, deviceId: null, phonesOk: null, drumOk: null, windows: { ...DEFAULT_WINDOWS }, best: {} });
+const stored = JSON.parse(localStorage.getItem(SIM ? STORE + '.sim' : STORE) || '{}');
+let settings = { ...defaults(), ...stored };
 const save = () => localStorage.setItem(SIM ? STORE + '.sim' : STORE, JSON.stringify(settings));
 // Devices that saved the first defaults (40/80/150 ms) move to the current ones; custom values stay.
 if (settings.windows && settings.windows.perfect === 40 && settings.windows.good === 80 && settings.windows.ok === 150) {
   settings.windows = { ...DEFAULT_WINDOWS }; save();
 }
-// Devices still on the first default sensitivity (50) move to the new, less sensitive one; custom values stay.
-if (settings.sensitivity === 50 && !settings.sensMigrated) {
-  settings.sensitivity = DEFAULT_DETECTOR.sensitivity; settings.sensMigrated = true; save();
+// Saved sensitivity from before the slider scale changed (Dec 2026: bottom end now -12 dBFS, was -20).
+// Convert it so it stays just as sensitive. Very old devices still on the first default (50) get the old default (30) first.
+if (stored.sensitivity != null && !stored.sensScale2) {
+  const old = stored.sensitivity === 50 && !stored.sensMigrated ? 30 : stored.sensitivity;
+  settings.sensitivity = Math.round((8 + 0.4 * old) / 0.48);
+  settings.sensScale2 = true; save();
 }
 
 const COLOURS = { blue: '#1f7ae0', red: '#e0352b', green: '#2fa84f', orange: '#f28a00' };
