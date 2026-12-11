@@ -1,102 +1,122 @@
 [
-  {
-    "id": "l1-having-fun",
-    "title": "Having Fun",
-    "lesson": 1,
-    "subtitle": "Lesson 1",
-    "timing": "songs/l1-having-fun.json",
-    "levels": {
-      "A": "media/l1-having-fun-a.mp4",
-      "B": "media/l1-having-fun-b.mp4",
-      "C": "media/l1-having-fun-c.mp4",
-      "D": "media/l1-having-fun-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQStSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBPQzR3T0Rjek5qTmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c62586923d50a9abcd5e0ce80dfcd7daef847220",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQmVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBNQzQ1TnpReE56ZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--cb77f3b055484532e8208c522021ef9aec5d711b",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQnVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3pOQzR5TVRBeE9UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--39c6cc14302733916febb74aba8c7f3b4e3a3399",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09SZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3lOaTR5TVRJM05USmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5ba591ccf57cfb09c058546d3bfd4bc417f1d85c"
-    },
-    "available": true
+ {
+  "id": "l1-having-fun",
+  "title": "Having Fun",
+  "lesson": 1,
+  "subtitle": "Lesson 1",
+  "timing": "songs/l1-having-fun.json",
+  "levels": {
+   "A": "media/l1-having-fun-a.mp4",
+   "B": "media/l1-having-fun-b.mp4",
+   "C": "media/l1-having-fun-c.mp4",
+   "D": "media/l1-having-fun-d.mp4"
   },
-  {
-    "id": "l1-little-grass",
-    "title": "Little Grass",
-    "lesson": 1,
-    "subtitle": "Lesson 1",
-    "timing": "songs/l1-little-grass.json",
-    "levels": {
-      "A": "media/l1-little-grass-a.mp4",
-      "B": "media/l1-little-grass-b.mp4",
-      "C": "media/l1-little-grass-c.mp4",
-      "D": "media/l1-little-grass-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY1c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3dNeTQwTVRRNE16WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--7b6c3f7e47638d022656d656942755401f636145",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY0c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3hNUzQ0TmpBM016RmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--6a1afd0830653f4bd50089068e8a8911509eeaae",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEYzI5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzBNeTQ1TmpJek9UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--e34b8b191f299e7378b455eec6d47dfa78f0a1f9",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY205ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzFNeTQ1T1RVNU1qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--216fda335726a1ecb38400fae3781b4df066e4a2"
-    },
-    "available": true
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQStSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBPQzR3T0Rjek5qTmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c62586923d50a9abcd5e0ce80dfcd7daef847220",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQmVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1UbzBNQzQ1TnpReE56ZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--cb77f3b055484532e8208c522021ef9aec5d711b",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQnVSZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3pOQzR5TVRBeE9UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--39c6cc14302733916febb74aba8c7f3b4e3a3399",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09SZVNTSWdNakF5TmkweE1pMHdOMVF3TkRvME1Ub3lOaTR5TVRJM05USmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5ba591ccf57cfb09c058546d3bfd4bc417f1d85c"
   },
-  {
-    "id": "l2-hall-of-fame",
-    "title": "Hall of Fame",
-    "lesson": 2,
-    "subtitle": "Lesson 2",
-    "timing": "songs/l2-hall-of-fame.json",
-    "levels": {
-      "A": "media/l2-hall-of-fame-a.mp4",
-      "B": "media/l2-hall-of-fame-b.mp4",
-      "C": "media/l2-hall-of-fame-c.mp4",
-      "D": "media/l2-hall-of-fame-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVHQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveU1Eb3dOaTR3T1RZMk1EVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--d70f7b79c9fca1a256a91773518d5755f471c6a8",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVDk5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFPUzR4T0RnM09UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c69c011fb13ed5088887a5215617fcbbd373e213",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVWQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFNaTR6TURNME1UVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3d20511537917929deb04527a3a7f5fa6a108bef",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVU45ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzBOaTR6TlRNd09URmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--8659f84c090722dc2f26c6f340c44178d58833b9"
-    },
-    "available": true
+  "available": true
+ },
+ {
+  "id": "l1-little-grass",
+  "title": "Little Grass",
+  "lesson": 1,
+  "subtitle": "Lesson 1",
+  "timing": "songs/l1-little-grass.json",
+  "levels": {
+   "A": "media/l1-little-grass-a.mp4",
+   "B": "media/l1-little-grass-b.mp4",
+   "C": "media/l1-little-grass-c.mp4",
+   "D": "media/l1-little-grass-d.mp4"
   },
-  {
-    "id": "l2-save-myself",
-    "title": "Save Myself",
-    "lesson": 2,
-    "subtitle": "Lesson 2",
-    "timing": "songs/l2-save-myself.json",
-    "levels": {
-      "A": "media/l2-save-myself-a.mp4",
-      "B": "media/l2-save-myself-b.mp4",
-      "C": "media/l2-save-myself-c.mp4",
-      "D": "media/l2-save-myself-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQitGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3lOUzR5TWpjME1qSmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--eedc28db45fc93ebba638d830908c3c23903fd72",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09GZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3hPQzR3TnpFd056ZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c4a122550f8a3438e61489bed9c11cffa4363f8f",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ3VGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3hNUzQ1TXpNNU16aGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--dbe6e72096f2a6d0895946f517c420f9d69d4691",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ2VGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3dOUzQzTVRNNE1qSmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--b4ac9636ecb66071af6e00276d3d384b0bb1762d"
-    },
-    "available": true
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY1c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3dNeTQwTVRRNE16WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--7b6c3f7e47638d022656d656942755401f636145",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY0c5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01qb3hNUzQ0TmpBM016RmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--6a1afd0830653f4bd50089068e8a8911509eeaae",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEYzI5ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzBNeTQ1TmpJek9UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--e34b8b191f299e7378b455eec6d47dfa78f0a1f9",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEY205ZlNTSWdNakF5TmkweE1pMHdOMVF4T1Rvd01UbzFNeTQ1T1RVNU1qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--216fda335726a1ecb38400fae3781b4df066e4a2"
   },
-  {
-    "id": "l5-against-all-odds",
-    "title": "Against All Odds",
-    "lesson": 5,
-    "subtitle": "Lesson 5",
-    "timing": "songs/l5-against-all-odds.json",
-    "levels": {
-      "A": "media/l5-against-all-odds-a.mp4",
-      "B": "media/l5-against-all-odds-b.mp4",
-      "C": "media/l5-against-all-odds-c.mp4",
-      "D": "media/l5-against-all-odds-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENFBaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9EbzBNQzQyTlRneU5UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--2c7224cd7e6d52befedb27aca755c8a3310d0088",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENGZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3pOQzQyTkRZek5ETmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3fedfabd3bdae0c203a8d5f2d8334f660b51aaa7",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENHZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lOaTQ0TlRnNE5qVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--f9672d2867d3c68b2de12b723d213e8ac378976d",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENC9aaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lNQzR4TWprME56WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--37922f790017e12b1e2abf03f93528859764aaeb"
-    },
-    "available": true
-  }
+  "available": true
+ },
+ {
+  "id": "l2-hall-of-fame",
+  "title": "Hall of Fame",
+  "lesson": 2,
+  "subtitle": "Lesson 2",
+  "timing": "songs/l2-hall-of-fame.json",
+  "levels": {
+   "A": "media/l2-hall-of-fame-a.mp4",
+   "B": "media/l2-hall-of-fame-b.mp4",
+   "C": "media/l2-hall-of-fame-c.mp4",
+   "D": "media/l2-hall-of-fame-d.mp4"
+  },
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVHQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveU1Eb3dOaTR3T1RZMk1EVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--d70f7b79c9fca1a256a91773518d5755f471c6a8",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVDk5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFPUzR4T0RnM09UUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c69c011fb13ed5088887a5215617fcbbd373e213",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVWQ5ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzFNaTR6TURNME1UVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3d20511537917929deb04527a3a7f5fa6a108bef",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEVU45ZlNTSWdNakF5TmkweE1pMHdPRlF3TkRveE9UbzBOaTR6TlRNd09URmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--8659f84c090722dc2f26c6f340c44178d58833b9"
+  },
+  "available": true
+ },
+ {
+  "id": "l2-save-myself",
+  "title": "Save Myself",
+  "lesson": 2,
+  "subtitle": "Lesson 2",
+  "timing": "songs/l2-save-myself.json",
+  "levels": {
+   "A": "media/l2-save-myself-a.mp4",
+   "B": "media/l2-save-myself-b.mp4",
+   "C": "media/l2-save-myself-c.mp4",
+   "D": "media/l2-save-myself-d.mp4"
+  },
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQitGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3lOUzR5TWpjME1qSmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--eedc28db45fc93ebba638d830908c3c23903fd72",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ09GZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3hPQzR3TnpFd056ZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c4a122550f8a3438e61489bed9c11cffa4363f8f",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ3VGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3hNUzQ1TXpNNU16aGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--dbe6e72096f2a6d0895946f517c420f9d69d4691",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEQ2VGZlNTSWdNakF5TmkweE1pMHdPRlF3TkRvME5Ub3dOUzQzTVRNNE1qSmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--b4ac9636ecb66071af6e00276d3d384b0bb1762d"
+  },
+  "available": true
+ },
+ {
+  "id": "l5-against-all-odds",
+  "title": "Against All Odds",
+  "lesson": 5,
+  "subtitle": "Lesson 5",
+  "timing": "songs/l5-against-all-odds.json",
+  "levels": {
+   "A": "media/l5-against-all-odds-a.mp4",
+   "B": "media/l5-against-all-odds-b.mp4",
+   "C": "media/l5-against-all-odds-c.mp4",
+   "D": "media/l5-against-all-odds-d.mp4"
+  },
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENFBaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9EbzBNQzQyTlRneU5UQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--2c7224cd7e6d52befedb27aca755c8a3310d0088",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENGZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3pOQzQyTkRZek5ETmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3fedfabd3bdae0c203a8d5f2d8334f660b51aaa7",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENHZaaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lOaTQ0TlRnNE5qVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--f9672d2867d3c68b2de12b723d213e8ac378976d",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENC9aaFNTSWdNakF5TmkweE1pMHhNRlF5TURvMU9Eb3lNQzR4TWprME56WmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--37922f790017e12b1e2abf03f93528859764aaeb"
+  },
+  "available": true
+ },
+ {
+  "id": "l5-overdrive",
+  "title": "Overdrive",
+  "lesson": 5,
+  "subtitle": "Lesson 5",
+  "timing": "songs/l5-overdrive.json",
+  "levels": {
+   "A": "media/l5-overdrive-a.mp4",
+   "B": "media/l5-overdrive-b.mp4",
+   "C": "media/l5-overdrive-c.mp4",
+   "D": "media/l5-overdrive-d.mp4"
+  },
+  "files": {
+   "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEbEI5aVNTSWdNakF5TmkweE1pMHhNVlF3TkRveE1Eb3dOaTR5TnpJNE5EaGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--694f326e780d6a22711d67baa0078ed4fbbc5e84",
+   "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEbFI5aVNTSWdNakF5TmkweE1pMHhNVlF3TkRvd09UbzFPQzQzTkRBd056SmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--534395ee108ab5a818521d91877ff8266e448d68",
+   "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEa2g5aVNTSWdNakF5TmkweE1pMHhNVlF3TkRveE1Eb3hPUzQyT0RRME9EQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--959804adc3706e4b9931457191740c3e80d699d6",
+   "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEa3g5aVNTSWdNakF5TmkweE1pMHhNVlF3TkRveE1Eb3hNaTQ0TXpJMk5qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--62ae0f3e2e06eddd7f20398357068fc1f56f507c"
+  },
+  "available": true
+ }
 ]

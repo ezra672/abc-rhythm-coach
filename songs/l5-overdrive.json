@@ -1,0 +1,370 @@
+{
+ "song": "Overdrive",
+ "lesson": 5,
+ "source_video": "A - Drums.mov",
+ "bpm": 77.45,
+ "beat_s": 0.7747,
+ "eighth_note_s": 0.3874,
+ "click_cues": [
+  2.1523,
+  2.9302,
+  3.6965,
+  4.0912,
+  4.4743,
+  4.8575
+ ],
+ "time_reference": "seconds from the start of the video; t = audio onset of the drum hit",
+ "sections": [
+  {
+   "section": 1,
+   "first_hit": 5.2621,
+   "last_hit": 30.0095,
+   "hits": 49
+  }
+ ],
+ "hits": [
+  {
+   "t": 5.2621,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 6.0362,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 6.8106,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 7.1684,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 7.5847,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 7.9273,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 8.3252,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 9.133,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 9.9073,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 10.2652,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 10.6814,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 11.028,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 11.423,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 12.2297,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 13.0041,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 13.3572,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 13.7781,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 14.127,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 14.5128,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 15.3265,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 16.1009,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 16.4589,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 16.8342,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 17.2279,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 17.61,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 18.4233,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 19.1977,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 19.5557,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 19.9718,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 20.3187,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 20.7123,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 21.5198,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 22.2944,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 22.6384,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 23.0685,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 23.4156,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 23.8098,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 24.6169,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 25.3912,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 25.7443,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 26.1653,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 26.5149,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 26.8998,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 27.7136,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 28.488,
+   "count": "3",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 28.841,
+   "count": "+",
+   "section": 1,
+   "drum": "1",
+   "icon_colour": "green"
+  },
+  {
+   "t": 29.2621,
+   "count": "4",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 29.6149,
+   "count": "+",
+   "section": 1,
+   "drum": "2",
+   "icon_colour": "orange"
+  },
+  {
+   "t": 30.0095,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  }
+ ]
+}
