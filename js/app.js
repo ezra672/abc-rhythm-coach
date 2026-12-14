@@ -69,6 +69,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => (s.hidden = s.id !== id));
   if (id !== 'play') stopRun(false);
   if (id !== 'results') stopReview();
+  if (id !== 'setup') setupNotice('');
   if (id === 'home') renderHome();
   if (id === 'setup') renderSetup();
   window.scrollTo(0, 0);
@@ -160,6 +161,39 @@ async function renderHome() {
   }
 }
 
+// ---------- microphone problems ----------
+// Plain-language reason the microphone could not be opened. Some in-app browsers
+// (e.g. the Kajabi phone app) don't give embedded pages the microphone at all.
+const OPEN_IN_BROWSER = 'If you are using the Kajabi app, open this lesson in Safari or Chrome instead (log in there with the same account).';
+function micProblem(err) {
+  const name = err && err.name;
+  if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode)
+    return 'Beat Buddy can\u2019t use the microphone here. ' + OPEN_IN_BROWSER;
+  if (name === 'NotAllowedError' || name === 'SecurityError')
+    return 'The microphone was blocked. Allow the microphone for this page and try again. ' + OPEN_IN_BROWSER;
+  if (name === 'NotFoundError' || name === 'OverconstrainedError')
+    return 'No microphone was found. Check that your device has a microphone turned on, then try again.';
+  if (name === 'NotReadableError' || name === 'AbortError')
+    return 'Another app is using the microphone. Close it and try again.';
+  return 'Could not open the microphone (' + ((err && (err.message || name)) || 'unknown error') + '). ' + OPEN_IN_BROWSER;
+}
+function setupNotice(text, bad) {
+  const n = $('setup-notice');
+  n.hidden = !text; n.textContent = text || ''; n.classList.toggle('bad', !!bad);
+}
+// Opens the microphone; on failure shows why (in the step's result line and at the top of setup).
+async function openMicOr(resultId) {
+  try { await ensureEngine(); setupNotice(''); return true; }
+  catch (err) {
+    console.warn('microphone', err);
+    const msg = micProblem(err);
+    if (resultId) setResult(resultId, false, msg);
+    show('setup'); setupNotice(msg, true);
+    $('setup-notice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+}
+
 // ---------- setup ----------
 let unLevel = null, unFlash = null;
 function renderSetup() {
@@ -179,13 +213,9 @@ function renderSetup() {
 function setResult(id, ok, text) { const el = $(id); el.textContent = text; el.className = 'result ' + (ok ? 'good' : 'bad'); }
 
 $('btn-mic').onclick = async () => {
-  try {
-    await ensureEngine();
-    showMicControls();
-    $('step-mic').classList.add('done');
-  } catch (err) {
-    alert('Could not open the microphone: ' + err.message);
-  }
+  if (!(await openMicOr(null))) return;
+  showMicControls();
+  $('step-mic').classList.add('done');
 };
 
 async function showMicControls() {
@@ -247,7 +277,7 @@ function collectHits(untilCtx) {
 
 // Drum check: the student hits 8 times; we count what the microphone heard.
 $('btn-drum').onclick = async () => {
-  try { await ensureEngine(); } catch (err) { alert('Could not open the microphone: ' + err.message); return; }
+  if (!(await openMicOr('drum-result'))) return;
   const btn = $('btn-drum'), box = $('drum-count'), WANT = 8;
   btn.disabled = true; btn.textContent = 'Hit your drum 8 times...';
   $('drum-result').textContent = '';
@@ -278,7 +308,7 @@ $('btn-drum').onclick = async () => {
 };
 
 $('btn-phones').onclick = async () => {
-  await ensureEngine();
+  if (!(await openMicOr('phones-result'))) return;
   if (SIM) { settings.phonesOk = true; save(); setResult('phones-result', true, 'Skipped in test mode.'); return; }
   const btn = $('btn-phones'); btn.disabled = true; btn.textContent = 'Listening - stay still...';
   setRefractory(150);
@@ -295,7 +325,7 @@ $('btn-phones').onclick = async () => {
 };
 
 $('btn-cal').onclick = async () => {
-  await ensureEngine();
+  if (!(await openMicOr('cal-result'))) return;
   const btn = $('btn-cal'); btn.disabled = true; btn.textContent = 'Listening... stay quiet';
   setRefractory(150);
   const COUNT = 0, PLAY = 12, gap = 0.75; // the microphone hears the clicks from the speakers
@@ -419,12 +449,14 @@ let run = null;
 $('btn-start').onclick = async () => {
   if (run) { stopRun(true); return; }
   if (settings.latencyMs == null) {
-    if (confirm('Set up your microphone and timing first? (Needed for a fair score.)')) show('setup');
+    show('setup');
+    setupNotice('First do the quick setup below - it takes about a minute and makes your score fair. Then come back and press Start.');
+    $('setup-notice').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
   // Bring the video, score and moving timeline into view (also scrolls the lesson page around the app).
   document.querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  try { await ensureEngine(); } catch (err) { alert('Could not open the microphone: ' + err.message); return; }
+  if (!(await openMicOr(null))) return;
   startRun();
 };
 
