@@ -1,0 +1,692 @@
+{
+ "song": "Trust Myself",
+ "lesson": 6,
+ "source_video": "A - Drums.mov",
+ "bpm": 78.01,
+ "beat_s": 0.7691,
+ "eighth_note_s": 0.3845,
+ "click_cues": [
+  2.0246,
+  2.7909,
+  3.5571,
+  3.9403,
+  4.3234,
+  4.7181
+ ],
+ "time_reference": "seconds from the start of the video; t = audio onset of the drum hit",
+ "sections": [
+  {
+   "section": 1,
+   "first_hit": 5.1101,
+   "last_hit": 65.8792,
+   "hits": 95
+  }
+ ],
+ "hits": [
+  {
+   "t": 5.1101,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 5.8801,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 6.6494,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 7.0335,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 7.4182,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 8.1871,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 8.9569,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 9.7262,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 10.1103,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 10.495,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 11.2519,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 12.0218,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 12.7911,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 13.1752,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 13.5599,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 14.3402,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 15.1094,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 15.8793,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 16.6486,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 17.4179,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 18.1877,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 18.9568,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 19.3061,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 19.7258,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 20.4947,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 21.2645,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 22.0338,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 22.4179,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 22.8026,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 23.5596,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 24.3294,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 25.0987,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 25.453,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 25.8675,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 26.6478,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 27.417,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 28.1869,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 28.9561,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 29.7256,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 30.4954,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 31.2646,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 31.6487,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 32.0335,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 32.8022,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 33.5722,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 34.3413,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 34.6906,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 35.1103,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 35.8673,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 36.6371,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 37.4064,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 37.7905,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 38.1752,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 38.9556,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 39.7248,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 40.4947,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 41.2639,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 42.0333,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 42.8031,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 43.5724,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 43.9198,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 44.3076,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 45.11,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 45.8799,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 46.6491,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 47.0333,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 47.418,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 48.1748,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 48.9448,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 49.7141,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 50.0981,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 50.4829,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 51.2633,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 52.0325,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 52.8024,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 53.5716,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 54.3408,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 55.1108,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 55.8801,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 56.2273,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 56.6153,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 57.4177,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 58.1876,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 58.9569,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 59.341,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 59.7256,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 60.4827,
+   "count": "1",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 61.2525,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 62.0218,
+   "count": "3",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 62.4059,
+   "count": "+",
+   "section": 1,
+   "drum": "3",
+   "icon_colour": "blue"
+  },
+  {
+   "t": 62.7906,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 63.5709,
+   "count": "1",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 64.3401,
+   "count": "2",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 65.11,
+   "count": "3",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  },
+  {
+   "t": 65.8792,
+   "count": "4",
+   "section": 1,
+   "drum": "snare",
+   "icon_colour": "red"
+  }
+ ]
+}

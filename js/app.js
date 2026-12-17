@@ -11,6 +11,8 @@ const SIM = params.has('sim');
 const ALLOWED = params.get('songs') ? params.get('songs').split(',').map(s => s.trim().toLowerCase()).filter(Boolean) : null;
 // Or ?lesson=3: the songs of that lesson (from songs/index.json).
 const LESSON = params.get('lesson') ? Number(params.get('lesson')) : null;
+// ?upto=N: every song from Lesson 1 to Lesson N, with the lesson picker first (e.g. a later lesson's review page).
+const UPTO = params.get('upto') ? Number(params.get('upto')) : null;
 
 // Levels. A and B show the video, the dots and live feedback; C and D only the video
 // (a plain picture), with the score at the end.
@@ -135,6 +137,7 @@ async function renderHome() {
     songIndex = songIndex.filter(s => levelsOf(s).length);
     if (ALLOWED) songIndex = songIndex.filter(s => ALLOWED.includes(s.id) && s.available);
     if (LESSON != null) songIndex = songIndex.filter(s => s.lesson === LESSON && s.available);
+    if (UPTO != null) songIndex = songIndex.filter(s => s.lesson <= UPTO && s.available);
   }
   const list = $('song-list');
   const pickLesson = LESSON == null && !ALLOWED && lessonsOf(songIndex).length > 1;
