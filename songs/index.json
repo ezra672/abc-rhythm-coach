@@ -120,6 +120,21 @@
     "available": true
   },
   {
+    "id": "l6-do-si-do",
+    "title": "Do Si Do",
+    "lesson": 6,
+    "subtitle": "Lesson 6",
+    "timing": "songs/l6-do-si-do.json",
+    "levels": {
+      "A": "media/l6-do-si-do-a.mp4",
+      "B": "media/l6-do-si-do-b.mp4",
+      "C": "media/l6-do-si-do-c.mp4",
+      "D": "media/l6-do-si-do-d.mp4"
+    },
+    "files": {},
+    "available": true
+  },
+  {
     "id": "l6-trust-myself",
     "title": "Trust Myself",
     "lesson": 6,

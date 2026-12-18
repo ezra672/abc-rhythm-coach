@@ -589,8 +589,14 @@ function drawLane(songNow, r, hits, cv = $('lane'), replay = false) {
     if (n.t < tMin || n.t > tMax) continue;
     const x = xOf(n.t), past = replay ? n.t <= songNow : n.grade != null;
     g.globalAlpha = past ? 0.35 : 1;
-    g.fillStyle = COLOURS[n.icon_colour] || '#555';
-    g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.fill();
+    // Two different drums on one beat (e.g. 1 + 2 together): the dot is split between their colours.
+    const cols = [...new Set((n.drums || [n]).map(d => d.icon_colour))];
+    cols.forEach((c, i) => {
+      // First colour on the left half, like the drum map (1 left, 2 right).
+      const a0 = Math.PI / 2 + i * 2 * Math.PI / cols.length, a1 = a0 + 2 * Math.PI / cols.length;
+      g.fillStyle = COLOURS[c] || '#555';
+      g.beginPath(); g.moveTo(x, y); g.arc(x, y, 17, a0, a1); g.closePath(); g.fill();
+    });
     g.globalAlpha = 1;
     if (past) {
       g.strokeStyle = GRADE_COLOURS[n.grade]; g.lineWidth = 4;
