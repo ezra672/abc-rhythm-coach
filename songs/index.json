@@ -120,26 +120,6 @@
     "available": true
   },
   {
-    "id": "l6-do-si-do",
-    "title": "Do Si Do",
-    "lesson": 6,
-    "subtitle": "Lesson 6",
-    "timing": "songs/l6-do-si-do.json",
-    "levels": {
-      "A": "media/l6-do-si-do-a.mp4",
-      "B": "media/l6-do-si-do-b.mp4",
-      "C": "media/l6-do-si-do-c.mp4",
-      "D": "media/l6-do-si-do-d.mp4"
-    },
-    "files": {
-      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdkxabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3hNUzQzTmpBNU1EVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--43085745fd8ffb1659b93545ae9681c31fc807ea",
-      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdmJabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3dOUzQwTXpnNE5ERmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--900165c0f9d1a70697dc50d4a8b195664da8d98f",
-      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdjdabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME5qbzFNeTQyTlRReU1UbGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3ae0730a920522cdd191b07fffdbbef48c34d228",
-      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdnJabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3dNQzR5TVRVeE5ESmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--43445e137b93862343a38267239d9f66e17fae40"
-    },
-    "available": true
-  },
-  {
     "id": "l6-trust-myself",
     "title": "Trust Myself",
     "lesson": 6,
@@ -157,6 +137,28 @@
       "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEYkZabFNTSWdNakF5TmkweE1pMHhOMVF5TXpvd09Eb3lNQzQ1TmpJNE5UZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--8aca1ee00df5cd8c46775c7d2e8226d249a88b67",
       "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEYTFabFNTSWdNakF5TmkweE1pMHhOMVF5TXpvd09Eb3lOeTQzTlRNd05qUmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--e323a393d36b1f791210d7b5b0d80f31c89bfeb5"
     },
-    "available": true
+    "available": true,
+    "order": 1
+  },
+  {
+    "id": "l6-do-si-do",
+    "title": "Do Si Do",
+    "lesson": 6,
+    "subtitle": "Lesson 6",
+    "timing": "songs/l6-do-si-do.json",
+    "levels": {
+      "A": "media/l6-do-si-do-a.mp4",
+      "B": "media/l6-do-si-do-b.mp4",
+      "C": "media/l6-do-si-do-c.mp4",
+      "D": "media/l6-do-si-do-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdkxabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3hNUzQzTmpBNU1EVmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--43085745fd8ffb1659b93545ae9681c31fc807ea",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdmJabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3dOUzQwTXpnNE5ERmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--900165c0f9d1a70697dc50d4a8b195664da8d98f",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdjdabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME5qbzFNeTQyTlRReU1UbGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--3ae0730a920522cdd191b07fffdbbef48c34d228",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEdnJabFNTSWdNakF5TmkweE1pMHhPRlF4T0RvME56b3dNQzR5TVRVeE5ESmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--43445e137b93862343a38267239d9f66e17fae40"
+    },
+    "available": true,
+    "order": 2
   }
 ]
