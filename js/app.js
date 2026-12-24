@@ -22,6 +22,13 @@ const LEVELS = {
   C: { name: 'Full song, no help', desc: 'Full song, no dots or live score', cues: false },
   D: { name: 'No drums', desc: 'Song without drums - you are the drummer', cues: false },
 };
+// Exercises (kind "exercise", e.g. Lesson 7 Fill 1): the teacher plays once, then the student plays once.
+// Their levels are speeds. The dots and the scoring are only for the student's turns, never the teacher's.
+const isExercise = meta => meta.kind === 'exercise';
+const levelInfo = (meta, k) => isExercise(meta)
+  ? { short: `${k} BPM`, name: `${k} BPM`, badge: Object.keys(meta.levels).indexOf(k) + 1, desc: `${k} BPM: listen first, then play it back when the dots come`, cues: true }
+  : { ...LEVELS[k], short: `Level ${k}`, badge: k, desc: `Level ${k}: ${LEVELS[k].desc}` };
+const LANE_HINT = $('lane-hint').textContent;
 const engine = new AudioEngine();
 // Embedded in a Kajabi page: song videos are files in the Kajabi Media Library, which only
 // abcdrum.com pages may load, so the host page fetches them and hands them over (see embed code).
@@ -153,7 +160,7 @@ async function renderHome() {
     const lv = levelsOf(s);
     const tags = lv.map(k => {
       const best = settings.best[`${s.id}:${k}`];
-      return `<span class="tag${best != null ? ' best' : ''}">Level ${k}${best != null ? ` · ${Math.round(best)}%` : ''}</span>`;
+      return `<span class="tag${best != null ? ' best' : ''}">${levelInfo(s, k).short}${best != null ? ` · ${Math.round(best)}%` : ''}</span>`;
     }).join('');
     b.innerHTML = `
       <div class="song-art"><i class="c-blue"></i><i class="c-red"></i><i class="c-green"></i><i class="c-orange"></i></div>
@@ -392,33 +399,41 @@ async function openSong(meta) {
     ? (path ? fetchFromHost(path) : Promise.reject(new Error('not uploaded yet')))
     : fetch(local).then(r => { if (!r.ok) throw new Error(local); return r.arrayBuffer(); }));
   const song = await (await fetch(meta.timing)).json();
-  cur = { meta, song };
+  const lv = levelsOf(meta);
+  const last = settings.lastLevel?.[meta.id];
+  const first = lv.includes(last) ? last : lv[0];
+  // An exercise has its own hit list for each speed.
+  cur = { meta, data: song, song: song.levels ? song.levels[first] : song };
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const multi = song.sections.length > 1;
+  const multi = !isExercise(meta) && song.sections.length > 1;
   $('part-select').innerHTML = `<option value="all">Whole song (scored)</option>` +
-    song.sections.map(s => `<option value="${s.section}">Section ${s.section} (${fmt(s.first_hit)}–${fmt(s.last_hit)})</option>`).join('');
+    (multi ? song.sections : []).map(s => `<option value="${s.section}">Section ${s.section} (${fmt(s.first_hit)}–${fmt(s.last_hit)})</option>`).join('');
   $('part-select').hidden = !multi; $('loop-label').hidden = !multi;
   if (!multi) $('loop').checked = false;
-  const lv = levelsOf(meta);
+  $('level-picker').classList.toggle('speeds', isExercise(meta));
   $('level-picker').hidden = lv.length < 2;
-  $('level-picker').innerHTML = lv.map(k => `<button class="level" data-level="${k}"><b>${k}</b><span>${LEVELS[k].name}</span></button>`).join('');
-  const last = settings.lastLevel?.[meta.id];
-  await selectLevel(lv.includes(last) ? last : lv[0]);
+  $('level-picker').innerHTML = lv.map(k => `<button class="level" data-level="${k}"><b>${levelInfo(meta, k).badge}</b><span>${levelInfo(meta, k).name}</span></button>`).join('');
+  $('hud-section-label').textContent = isExercise(meta) ? 'Now' : 'Section';
+  $('lane-hint').textContent = isExercise(meta)
+    ? 'Listen first. Then it is your turn: play when a dot reaches the line. Only your turns are scored.'
+    : LANE_HINT;
+  await selectLevel(first);
 }
 
 async function selectLevel(level) {
   if (run) stopRun(false);
   const { meta } = cur;
   cur.level = level;
+  if (cur.data.levels) cur.song = cur.data.levels[level];
   settings.lastLevel = { ...settings.lastLevel, [meta.id]: level }; save();
   document.querySelectorAll('#level-picker .level').forEach(b => b.classList.toggle('on', b.dataset.level === level));
-  $('level-desc').textContent = levelsOf(meta).length > 1 ? `Level ${level}: ${LEVELS[level].desc}` : '';
-  $('play').classList.toggle('no-cues', !LEVELS[level].cues);
+  $('level-desc').textContent = levelsOf(meta).length > 1 ? levelInfo(meta, level).desc : '';
+  $('play').classList.toggle('no-cues', !levelInfo(meta, level).cues);
   $('loading').textContent = 'Loading song...'; $('loading').hidden = false; $('btn-start').disabled = true;
   try {
     const m = await loadLevel(meta, level);
     // Test mode: the "perfect player" plays the drums-only track, whatever the level.
-    const sim = SIM && level !== 'A' && levelsOf(meta).includes('A') ? (await loadLevel(meta, 'A')).buffer : null;
+    const sim = SIM && isExercise(meta) ? perfectPlayer(cur.song) : SIM && level !== 'A' && levelsOf(meta).includes('A') ? (await loadLevel(meta, 'A')).buffer : null;
     if (cur.meta !== meta || cur.level !== level) return; // switched again while loading
     cur.buffer = m.buffer; cur.simBuffer = sim;
     const video = $('video');
@@ -437,8 +452,20 @@ $('level-picker').addEventListener('click', e => {
   if (b && cur && b.dataset.level !== cur.level) selectLevel(b.dataset.level);
 });
 
+// Test mode for an exercise: a short click on every hit of the student's turns.
+function perfectPlayer(song) {
+  const sr = engine.ctx.sampleRate, buffer = engine.ctx.createBuffer(1, Math.ceil(song.end * sr), sr), d = buffer.getChannelData(0);
+  for (const h of song.hits) {
+    const i0 = Math.round(h.t * sr);
+    for (let i = 0; i < 0.05 * sr; i++) d[i0 + i] = 0.8 * Math.exp(-i / sr * 90) * Math.sin(2 * Math.PI * 400 * i / sr);
+  }
+  return buffer;
+}
+
 function partRange(song, part) {
   const secs = song.sections;
+  // An exercise runs to the end of its video, so the teacher's closing words are heard before the score.
+  if (song.end) return { sectionIds: null, from: 0, to: Math.min(cur.buffer.duration, song.end) };
   if (part === 'all') {
     return { sectionIds: null, from: 0, to: Math.min(cur.buffer.duration, secs[secs.length - 1].last_hit + 2.5) };
   }
@@ -487,13 +514,15 @@ async function startRun(isLoopPass = false) {
   const latency = settings.latencyMs / 1000;
   const judge = new LiveJudge(song, notes, settings.windows, range.sectionIds);
   const hits = [];
-  run = { range, notes, judge, hits, songStart, latency, part, level: cur.level, cues: LEVELS[cur.level].cues,
+  run = { range, notes, judge, hits, songStart, latency, part, level: cur.level, cues: levelInfo(cur.meta, cur.level).cues,
     loop: $('loop').checked && part !== 'all', pass: (run?.pass || 0) + 1 };
   if (!isLoopPass) engine.startRecording();
   run.recStart = engine.now();
 
   run.off = engine.onHit(h => {
     const t = h.time - songStart - latency;
+    // While the teacher plays, nothing is scored or shown.
+    if (isExercise(cur.meta) && !judge.inTurn(t)) return;
     hits.push({ t, time: h.time, peak: h.peak });
     const n = judge.hit(t);
     if (run?.cues) showGrade(n ? n : { grade: judge.events.at(-1)?.t === t ? 'extra' : null });
@@ -536,8 +565,11 @@ let lastMissShown = 0;
 function updateHud(judge, songNow) {
   $('hud-pct').textContent = judge.judged ? Math.round(judge.percent()) + '%' : '--';
   $('hud-streak').textContent = judge.streak; $('hud-best').textContent = judge.bestStreak;
-  const sec = cur.song.sections.find(s => songNow >= s.first_hit - 2 && songNow <= s.last_hit + 0.5);
-  $('hud-section').textContent = sec ? sec.section : 'break';
+  if (isExercise(cur.meta)) $('hud-section').textContent = judge.inTurn(songNow) ? 'Your turn!' : 'Listen';
+  else {
+    const sec = cur.song.sections.find(s => songNow >= s.first_hit - 2 && songNow <= s.last_hit + 0.5);
+    $('hud-section').textContent = sec ? sec.section : 'break';
+  }
   const lastMiss = judge.events.filter(e => e.grade === 'miss').length;
   if (lastMiss > lastMissShown) showGrade({ grade: 'miss' });
   lastMissShown = lastMiss;
@@ -638,10 +670,25 @@ function showResultsFor(r) {
   celebrate(engine.ctx, o.percent, st);
   $('res-pct').textContent = Math.round(o.percent) + '%';
   const multiLevel = levelsOf(cur.meta).length > 1;
-  $('res-title').textContent = [cur.meta.title, multiLevel ? `Level ${r.level}` : null,
-    cur.song.sections.length > 1 ? (r.part === 'all' ? 'whole song' : 'section ' + r.part) : null,
+  $('res-title').textContent = [cur.meta.title, multiLevel ? levelInfo(cur.meta, r.level).short : null,
+    !isExercise(cur.meta) && cur.song.sections.length > 1 ? (r.part === 'all' ? 'whole song' : 'section ' + r.part) : null,
     newBest && prevBest != null ? 'new best!' : null].filter(Boolean).join(' · ');
   $('res-by-section').hidden = cur.song.sections.length < 2;
+  const partName = isExercise(cur.meta) ? 'Round' : 'Section';
+  $('res-by-title').textContent = `By ${partName.toLowerCase()}`;
+  // Each speed of an exercise is its own little game: play it again, or pick another one.
+  const games = isExercise(cur.meta);
+  $('res-games').hidden = !games;
+  $('btn-again').hidden = games;
+  if (games) {
+    $('btn-replay').textContent = `Play ${levelInfo(cur.meta, r.level).name} again`;
+    const others = levelsOf(cur.meta).filter(k => k !== r.level);
+    $('res-other-speeds').hidden = !others.length;
+    $('res-speeds').innerHTML = others.map(k => {
+      const best = settings.best[`${cur.meta.id}:${k}`], info = levelInfo(cur.meta, k);
+      return `<button class="level" data-level="${k}"><b>${info.badge}</b><span>${info.name}<small>${best != null ? `Best ${Math.round(best)}%` : 'Not played yet'}</small></span></button>`;
+    }).join('');
+  }
   const c = o.counts;
   $('res-counts').innerHTML = [['perfect', 'Perfect', c.perfect], ['good', 'Good', c.good], ['ok', 'Early / late', c.ok], ['miss', 'Missed', c.miss], ['extra', 'Extra hits', o.extras]]
     .map(([k, l, v]) => `<div class="count ${k}">${v}<small>${l}</small></div>`).join('');
@@ -649,7 +696,7 @@ function showResultsFor(r) {
   const tip = Math.round(o.percent) < 100 ? timingTip(o.meanOffsetMs, o.notes - o.counts.miss) : null; // no tip for a ROCKSTAR
   $('res-tip').textContent = tip || '';
   $('res-tip').hidden = !tip;
-  $('res-sections').innerHTML = `<tr><th>Section</th><th>Score</th><th>Perfect</th><th>Missed</th><th>Average</th></tr>` +
+  $('res-sections').innerHTML = `<tr><th>${partName}</th><th>Score</th><th>Perfect</th><th>Missed</th><th>Average</th></tr>` +
     res.sections.map(s => `<tr><td>${s.section}</td><td><b>${Math.round(s.percent)}%</b></td><td>${s.counts.perfect}/${s.notes}</td><td>${s.counts.miss}</td>
       <td>${Math.abs(s.meanOffsetMs) < 10 ? 'on time' : Math.round(Math.abs(s.meanOffsetMs)) + ' ms ' + (s.meanOffsetMs < 0 ? 'early' : 'late')}</td></tr>`).join('');
   requestAnimationFrame(() => drawChart(res, r));
@@ -684,7 +731,12 @@ function drawChart(res, r) {
   }
 }
 
-$('btn-again').onclick = () => { show('play'); startRun(); };
+$('btn-again').onclick = $('btn-replay').onclick = () => { show('play'); startRun(); };
+// Another speed opens ready to play; the student presses Start.
+$('res-speeds').onclick = e => {
+  const b = e.target.closest('[data-level]');
+  if (b) { show('play'); selectLevel(b.dataset.level); }
+};
 
 // ---------- listen back ----------
 // The microphone was recorded during the run. It is played with the music, lined up using the

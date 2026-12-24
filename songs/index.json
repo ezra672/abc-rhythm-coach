@@ -160,5 +160,29 @@
     },
     "available": true,
     "order": 2
+  },
+  {
+    "id": "l7-fill-1",
+    "title": "Fill 1",
+    "lesson": 7,
+    "subtitle": "Lesson 7 - listen, then play it back",
+    "kind": "exercise",
+    "timing": "songs/l7-fill-1.json",
+    "levels": {
+      "80": "media/l7-fill-1-80.mp4",
+      "100": "media/l7-fill-1-100.mp4",
+      "120": "media/l7-fill-1-120.mp4",
+      "140": "media/l7-fill-1-140.mp4",
+      "160": "media/l7-fill-1-160.mp4"
+    },
+    "files": {
+      "80": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENW5kb1NTSWdNakF5TmkweE1pMHlORlF5TURvd01qb3lNQzQzTVRZMk5qQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5da6fd253812d5349566ab7b696468fc9006a545",
+      "100": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENTNkb1NTSWdNakF5TmkweE1pMHlORlF5TURvd01qb3hOQzQzTnpVMk9EQmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--4024a416769a80ba15d993b1f730ea0f34bc668f",
+      "120": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENkhkb1NTSWdNakF5TmkweE1pMHlORlF5TURvd01qb3dPUzQxTlRZeE9EbGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--a2b91e96a878aac6e91684464c07c310976eeb1d",
+      "140": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENm5kb1NTSWdNakF5TmkweE1pMHlORlF5TURvd01UbzFPUzQ0TURjeE9EaGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--087c56aff75880ca5a358f0305841b797fdf2f74",
+      "160": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENlhkb1NTSWdNakF5TmkweE1pMHlORlF5TURvd01qb3dOQzQzTWpjd01UZGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--580a00ca253ef4f0fde6c3d5d29db7c6921b31a1"
+    },
+    "available": true,
+    "order": 1
   }
 ]

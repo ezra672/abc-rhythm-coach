@@ -35,10 +35,34 @@ export function minNoteGap(notes) {
 
 // Time spans in which hits are scored (with a little padding). Outside them = breaks.
 export function sectionSpans(song, sectionIds = null) {
-  const pad = song.eighth_note_s / 2;
+  // Call-and-response rounds are tight at fast speeds: leave room for a full "OK" hit on either side.
+  const pad = song.rounds ? Math.max(song.eighth_note_s / 2, DEFAULT_WINDOWS.ok / 1000) : song.eighth_note_s / 2;
   return song.sections
     .filter(s => !sectionIds || sectionIds.includes(s.section))
     .map(s => ({ section: s.section, from: s.first_hit - pad, to: s.last_hit + pad }));
+}
+
+// Pairs notes and hits in time order: as many pairs as possible, then the smallest total distance.
+// Returns, for each note, the index of its hit (-1 = missed).
+export function matchInOrder(notes, hits, windows = DEFAULT_WINDOWS) {
+  const okS = windows.ok / 1000, N = notes.length, H = hits.length;
+  // cost[i][j]: best for notes i.. and hits j.. ; each miss costs far more than any distance.
+  const MISS = 1000, cost = Array.from({ length: N + 1 }, () => new Float64Array(H + 1));
+  for (let i = N - 1; i >= 0; i--) {
+    cost[i][H] = (N - i) * MISS;
+    for (let j = H - 1; j >= 0; j--) {
+      const d = Math.abs(hits[j].t - notes[i].t);
+      cost[i][j] = Math.min(cost[i + 1][j] + MISS, cost[i][j + 1], d <= okS ? cost[i + 1][j + 1] + d : Infinity);
+    }
+  }
+  const out = new Array(N).fill(-1);
+  for (let i = 0, j = 0; i < N && j < H;) {
+    const d = Math.abs(hits[j].t - notes[i].t);
+    if (d <= okS && cost[i][j] === cost[i + 1][j + 1] + d) { out[i] = j; i++; j++; }
+    else if (cost[i][j] === cost[i][j + 1]) j++;
+    else i++;
+  }
+  return out;
 }
 
 // Final, authoritative scoring.
@@ -49,10 +73,19 @@ export function scoreRun(song, notes, hits, windows = DEFAULT_WINDOWS, sectionId
   const inSpan = t => spans.find(s => t >= s.from && t <= s.to);
   const scored = hits.filter(h => inSpan(h.t)).sort((a, b) => a.t - b.t);
 
-  // Each note takes the closest hit inside its window. Notes are >= ~0.3 s apart and the
-  // window is +-0.15 s, so windows never overlap and a greedy pass is exact.
+  // Each note takes the closest hit inside its window. When notes are >= 0.3 s apart the
+  // windows (+-0.15 s) never overlap and a greedy pass is exact. The call-and-response
+  // fills are faster, so they are matched in order: an early hit can't be taken by its neighbour.
   const used = new Set();
-  const results = notes.map(n => {
+  const inOrder = song.rounds ? matchInOrder(notes, scored, windows) : null;
+  const results = notes.map((n, k) => {
+    if (inOrder) {
+      const i = inOrder[k];
+      if (i < 0) return { ...n, offsetMs: null, grade: 'miss' };
+      used.add(i);
+      const offsetMs = (scored[i].t - n.t) * 1000;
+      return { ...n, offsetMs, grade: grade(offsetMs, windows) };
+    }
     let best = -1, bestD = Infinity;
     for (let i = 0; i < scored.length; i++) {
       const d = scored[i].t - n.t;
@@ -128,7 +161,7 @@ export class LiveJudge {
       if (Math.abs(d) <= okS && n.grade === null && Math.abs(d) < Math.abs(bestD)) { best = n; bestD = d; }
     }
     if (!best) {
-      if (this.spans.some(s => t >= s.from && t <= s.to)) {
+      if (this.inTurn(t)) {
         this.extras++; this.points -= EXTRA_PENALTY;
         this.events.push({ t, grade: 'extra', offsetMs: null });
       }
@@ -142,6 +175,9 @@ export class LiveJudge {
     this.events.push({ t, grade: best.grade, offsetMs: best.offsetMs, note: best });
     return best;
   }
+
+  // True while hits count, i.e. inside a section (for an exercise: a student's turn).
+  inTurn(t) { return this.spans.some(s => t >= s.from && t <= s.to); }
 
   // Call regularly with the current song time to mark misses.
   tick(t) {
