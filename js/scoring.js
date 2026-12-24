@@ -161,7 +161,7 @@ export class LiveJudge {
       if (Math.abs(d) <= okS && n.grade === null && Math.abs(d) < Math.abs(bestD)) { best = n; bestD = d; }
     }
     if (!best) {
-      if (this.spans.some(s => t >= s.from && t <= s.to)) {
+      if (this.inTurn(t)) {
         this.extras++; this.points -= EXTRA_PENALTY;
         this.events.push({ t, grade: 'extra', offsetMs: null });
       }
@@ -175,6 +175,9 @@ export class LiveJudge {
     this.events.push({ t, grade: best.grade, offsetMs: best.offsetMs, note: best });
     return best;
   }
+
+  // True while hits count, i.e. inside a section (for an exercise: a student's turn).
+  inTurn(t) { return this.spans.some(s => t >= s.from && t <= s.to); }
 
   // Call regularly with the current song time to mark misses.
   tick(t) {

@@ -128,13 +128,13 @@
         <div id="hud-grade" class="hud-grade"></div>
         <div class="hud-row"><span>Streak</span><b id="hud-streak">0</b></div>
         <div class="hud-row"><span>Best streak</span><b id="hud-best">0</b></div>
-        <div class="hud-row"><span>Section</span><b id="hud-section">-</b></div>
+        <div class="hud-row"><span id="hud-section-label">Section</span><b id="hud-section">-</b></div>
         <div id="pass-list" class="pass-list"></div>
-        <div id="no-cues-note" class="no-cues-note"><b>No help on this level.</b> Listen and keep the beat - your score appears at the end.</div>
+        <div class="no-cues-note"><b>No help on this level.</b> Listen and keep the beat - your score appears at the end.</div>
       </aside>
     </div>
     <canvas id="lane" class="lane" height="120"></canvas>
-    <p class="hint center lane-hint">Coloured dots are the hits in the song. Play when a dot reaches the line. Your hits show as black marks.</p>
+    <p id="lane-hint" class="hint center lane-hint">Coloured dots are the hits in the song. Play when a dot reaches the line. Your hits show as black marks.</p>
   </section>
 
   <!-- RESULTS -->
@@ -146,7 +146,13 @@
       <div id="res-counts" class="counts"></div>
       <p id="res-feel" class="feel"></p>
       <p id="res-tip" class="tip" hidden></p>
-      <button id="btn-next" class="btn primary next-speed" hidden></button>
+      <div id="res-games" class="res-games" hidden>
+        <button id="btn-replay" class="btn primary">Play again</button>
+        <div id="res-other-speeds">
+          <h2>Or pick another speed</h2>
+          <div id="res-speeds" class="level-picker"></div>
+        </div>
+      </div>
       <h2>Timing of every hit</h2>
       <canvas id="res-chart" class="res-chart" height="220"></canvas>
       <p class="hint">Dots above the middle line were late, below were early. The shaded bands are the Perfect and Good zones.</p>

@@ -23,11 +23,12 @@ const LEVELS = {
   D: { name: 'No drums', desc: 'Song without drums - you are the drummer', cues: false },
 };
 // Exercises (kind "exercise", e.g. Lesson 7 Fill 1): the teacher plays once, then the student plays once.
-// Their levels are speeds. It is a listening exercise, so no dots or live score: the score comes at the end.
+// Their levels are speeds. The dots and the scoring are only for the student's turns, never the teacher's.
 const isExercise = meta => meta.kind === 'exercise';
 const levelInfo = (meta, k) => isExercise(meta)
-  ? { short: `${k} BPM`, name: `${k} BPM`, badge: Object.keys(meta.levels).indexOf(k) + 1, desc: `${k} BPM: listen first, then play it back`, cues: false }
+  ? { short: `${k} BPM`, name: `${k} BPM`, badge: Object.keys(meta.levels).indexOf(k) + 1, desc: `${k} BPM: listen first, then play it back when the dots come`, cues: true }
   : { ...LEVELS[k], short: `Level ${k}`, badge: k, desc: `Level ${k}: ${LEVELS[k].desc}` };
+const LANE_HINT = $('lane-hint').textContent;
 const engine = new AudioEngine();
 // Embedded in a Kajabi page: song videos are files in the Kajabi Media Library, which only
 // abcdrum.com pages may load, so the host page fetches them and hands them over (see embed code).
@@ -412,9 +413,10 @@ async function openSong(meta) {
   $('level-picker').classList.toggle('speeds', isExercise(meta));
   $('level-picker').hidden = lv.length < 2;
   $('level-picker').innerHTML = lv.map(k => `<button class="level" data-level="${k}"><b>${levelInfo(meta, k).badge}</b><span>${levelInfo(meta, k).name}</span></button>`).join('');
-  $('no-cues-note').innerHTML = isExercise(meta)
-    ? '<b>Listen, then play it back.</b> Your score appears at the end.'
-    : '<b>No help on this level.</b> Listen and keep the beat - your score appears at the end.';
+  $('hud-section-label').textContent = isExercise(meta) ? 'Now' : 'Section';
+  $('lane-hint').textContent = isExercise(meta)
+    ? 'Listen first. Then it is your turn: play when a dot reaches the line. Only your turns are scored.'
+    : LANE_HINT;
   await selectLevel(first);
 }
 
@@ -519,6 +521,8 @@ async function startRun(isLoopPass = false) {
 
   run.off = engine.onHit(h => {
     const t = h.time - songStart - latency;
+    // While the teacher plays, nothing is scored or shown.
+    if (isExercise(cur.meta) && !judge.inTurn(t)) return;
     hits.push({ t, time: h.time, peak: h.peak });
     const n = judge.hit(t);
     if (run?.cues) showGrade(n ? n : { grade: judge.events.at(-1)?.t === t ? 'extra' : null });
@@ -561,8 +565,11 @@ let lastMissShown = 0;
 function updateHud(judge, songNow) {
   $('hud-pct').textContent = judge.judged ? Math.round(judge.percent()) + '%' : '--';
   $('hud-streak').textContent = judge.streak; $('hud-best').textContent = judge.bestStreak;
-  const sec = cur.song.sections.find(s => songNow >= s.first_hit - 2 && songNow <= s.last_hit + 0.5);
-  $('hud-section').textContent = sec ? sec.section : 'break';
+  if (isExercise(cur.meta)) $('hud-section').textContent = judge.inTurn(songNow) ? 'Your turn!' : 'Listen';
+  else {
+    const sec = cur.song.sections.find(s => songNow >= s.first_hit - 2 && songNow <= s.last_hit + 0.5);
+    $('hud-section').textContent = sec ? sec.section : 'break';
+  }
   const lastMiss = judge.events.filter(e => e.grade === 'miss').length;
   if (lastMiss > lastMissShown) showGrade({ grade: 'miss' });
   lastMissShown = lastMiss;
@@ -669,11 +676,19 @@ function showResultsFor(r) {
   $('res-by-section').hidden = cur.song.sections.length < 2;
   const partName = isExercise(cur.meta) ? 'Round' : 'Section';
   $('res-by-title').textContent = `By ${partName.toLowerCase()}`;
-  // Exercises go straight on to the next speed.
-  const lv = levelsOf(cur.meta), next = isExercise(cur.meta) ? lv[lv.indexOf(r.level) + 1] : null;
-  $('btn-next').hidden = !next;
-  $('btn-next').textContent = next ? `Next speed: ${levelInfo(cur.meta, next).name}` : '';
-  $('btn-next').dataset.level = next || '';
+  // Each speed of an exercise is its own little game: play it again, or pick another one.
+  const games = isExercise(cur.meta);
+  $('res-games').hidden = !games;
+  $('btn-again').hidden = games;
+  if (games) {
+    $('btn-replay').textContent = `Play ${levelInfo(cur.meta, r.level).name} again`;
+    const others = levelsOf(cur.meta).filter(k => k !== r.level);
+    $('res-other-speeds').hidden = !others.length;
+    $('res-speeds').innerHTML = others.map(k => {
+      const best = settings.best[`${cur.meta.id}:${k}`], info = levelInfo(cur.meta, k);
+      return `<button class="level" data-level="${k}"><b>${info.badge}</b><span>${info.name}<small>${best != null ? `Best ${Math.round(best)}%` : 'Not played yet'}</small></span></button>`;
+    }).join('');
+  }
   const c = o.counts;
   $('res-counts').innerHTML = [['perfect', 'Perfect', c.perfect], ['good', 'Good', c.good], ['ok', 'Early / late', c.ok], ['miss', 'Missed', c.miss], ['extra', 'Extra hits', o.extras]]
     .map(([k, l, v]) => `<div class="count ${k}">${v}<small>${l}</small></div>`).join('');
@@ -716,16 +731,11 @@ function drawChart(res, r) {
   }
 }
 
-$('btn-again').onclick = () => { show('play'); startRun(); };
-$('btn-next').onclick = async e => {
-  const level = e.currentTarget.dataset.level;
-  show('play');
-  await selectLevel(level);
-  // The new video needs its first picture before it can start.
-  const video = $('video');
-  if (video.readyState < 2) await new Promise(r => { video.addEventListener('loadeddata', r, { once: true }); setTimeout(r, 8000); });
-  // Only start if the speed loaded and the student is still here.
-  if (cur.level === level && !$('btn-start').disabled && !$('play').hidden && !run) startRun();
+$('btn-again').onclick = $('btn-replay').onclick = () => { show('play'); startRun(); };
+// Another speed opens ready to play; the student presses Start.
+$('res-speeds').onclick = e => {
+  const b = e.target.closest('[data-level]');
+  if (b) { show('play'); selectLevel(b.dataset.level); }
 };
 
 // ---------- listen back ----------

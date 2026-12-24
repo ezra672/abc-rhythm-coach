@@ -166,8 +166,9 @@ video { width: 100%; height: 100%; display: block; }
 /* Levels */
 .level-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 6px; }
 .level-picker.speeds { grid-template-columns: repeat(5, 1fr); }
-.next-speed { display: block; margin: 18px auto 6px; }
-.next-speed[hidden] { display: none; }
+.res-games { text-align: center; margin: 18px 0 26px; }
+.res-games h2 { margin: 18px 0 10px; }
+.res-games .level small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
 .level { font: inherit; text-align: left; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px;
   border: 2px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
 .level b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #eceef2; display: flex; align-items: center; justify-content: center; font-size: 17px; }
