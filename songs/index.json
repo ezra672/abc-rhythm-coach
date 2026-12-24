@@ -160,5 +160,23 @@
     },
     "available": true,
     "order": 2
+  },
+  {
+    "id": "l7-fill-1",
+    "title": "Fill 1",
+    "lesson": 7,
+    "subtitle": "Lesson 7 - listen, then play it back",
+    "kind": "exercise",
+    "timing": "songs/l7-fill-1.json",
+    "levels": {
+      "80": "media/l7-fill-1-80.mp4",
+      "100": "media/l7-fill-1-100.mp4",
+      "120": "media/l7-fill-1-120.mp4",
+      "140": "media/l7-fill-1-140.mp4",
+      "160": "media/l7-fill-1-160.mp4"
+    },
+    "files": {},
+    "available": true,
+    "order": 1
   }
 ]
