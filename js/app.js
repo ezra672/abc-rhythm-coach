@@ -25,8 +25,9 @@ const LEVELS = {
 // Exercises (kind "exercise", e.g. Lesson 7 Fill 1): the teacher plays once, then the student plays once.
 // Their levels are speeds. The dots and the scoring are only for the student's turns, never the teacher's.
 const isExercise = meta => meta.kind === 'exercise';
+const SPEED_NAMES = { 80: 'Get Started', 100: 'Warming Up', 120: 'Turbo Mode', 140: 'Blazing Fast', 160: 'Final Boss Mode' };
 const levelInfo = (meta, k) => isExercise(meta)
-  ? { short: `${k} BPM`, name: `${k} BPM`, badge: Object.keys(meta.levels).indexOf(k) + 1, desc: `${k} BPM: listen first, then play it back when the dots come`, cues: true }
+  ? { short: SPEED_NAMES[k] || `${k} BPM`, name: SPEED_NAMES[k] || `${k} BPM`, badge: Object.keys(meta.levels).indexOf(k) + 1, desc: `${k} BPM: listen first, then play it back when the dots come`, cues: true }
   : { ...LEVELS[k], short: `Level ${k}`, badge: k, desc: `Level ${k}: ${LEVELS[k].desc}` };
 const LANE_HINT = $('lane-hint').textContent;
 const engine = new AudioEngine();
@@ -681,7 +682,6 @@ function showResultsFor(r) {
   $('res-games').hidden = !games;
   $('btn-again').hidden = games;
   if (games) {
-    $('btn-replay').textContent = `Play ${levelInfo(cur.meta, r.level).name} again`;
     const others = levelsOf(cur.meta).filter(k => k !== r.level);
     $('res-other-speeds').hidden = !others.length;
     $('res-speeds').innerHTML = others.map(k => {
