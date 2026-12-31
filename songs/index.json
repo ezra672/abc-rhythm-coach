@@ -208,5 +208,47 @@
     },
     "available": true,
     "order": 2
+  },
+  {
+    "id": "l8-hope-for-tomorrow",
+    "title": "Hope for Tomorrow",
+    "lesson": 8,
+    "subtitle": "Lesson 8",
+    "timing": "songs/l8-hope-for-tomorrow.json",
+    "levels": {
+      "A": "media/l8-hope-for-tomorrow-a.mp4",
+      "B": "media/l8-hope-for-tomorrow-b.mp4",
+      "C": "media/l8-hope-for-tomorrow-c.mp4",
+      "D": "media/l8-hope-for-tomorrow-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEN09OclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Eb3pNaTQ0TWprNU9UTmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--5009b49cd4f2d51b7c7c50967f24e5fc5f6904da",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENitOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Eb3pOeTQ1T0RJMU9URmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--76440c85cfe43a43ccb6c2d02f40796315b424d1",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtENytOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Ub3lPUzQzTURBME9UaGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--1d3c225457d7376aacfa7c46bae3d94b684c1773",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEN2VOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Ub3pOaTR3T0RJek1EWmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--c40e1280f40b122dc7525ea493d7eb7beb65f6cf"
+    },
+    "available": true,
+    "order": 1
+  },
+  {
+    "id": "l8-rock-hero",
+    "title": "Rock Hero",
+    "lesson": 8,
+    "subtitle": "Lesson 8",
+    "timing": "songs/l8-rock-hero.json",
+    "levels": {
+      "A": "media/l8-rock-hero-a.mp4",
+      "B": "media/l8-rock-hero-b.mp4",
+      "C": "media/l8-rock-hero-c.mp4",
+      "D": "media/l8-rock-hero-d.mp4"
+    },
+    "files": {
+      "A": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEN3VOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Eb3hOeTQzTVRnM056RmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--a5f010f0edfdd68260d9647fc86ae3d7905d2fc1",
+      "B": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEOHVOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME56bzFOUzQwTWpVNU5qaGFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--4f0b43d8dbad6c648bf421fdbb4a557c80d3df02",
+      "C": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEOGVOclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Eb3dNUzQzTVRFeE9USmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--a3c06797a8cbcdd14bae4df07b44ec29af3e6741",
+      "D": "/files/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMmtEOE9OclNTSWdNakF5TmkweE1pMHpNVlF4T1RvME9Eb3hNQzQ1TURReE56SmFCam9HUlZRPSIsImV4cCI6bnVsbCwicHVyIjoiTWVkaWFMaWJyYXJ5OjpBc3NldFxuc2hhcmVkX2ZpbGVcbiJ9fQ==--add69ccc44f5c0a32098beb986e58060ce90740a"
+    },
+    "available": true,
+    "order": 2
   }
 ]
